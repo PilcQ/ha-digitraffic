@@ -21,6 +21,7 @@ No API key or account is needed.
 ## Features
 
 - 📍 **Map pins** (`geo_location`) for every matching announcement, placed on the point of the affected road closest to your location
+- 🗂️ **Dashboard card** included: map and incident list, nearest first, with a visual editor
 - 🔢 **Sensor** with the number of active incidents, and the nearest 20 as attributes
 - ⚡ **Events** for automations: `digitraffic_incident_new`, `digitraffic_incident_updated`, `digitraffic_incident_cleared`
 - 🎯 **Filters**: radius around any location, road numbers or names, accidents only
@@ -71,32 +72,26 @@ Road numbers may be written with a prefix (`Vt 3`, `kt 50`, `st 130`, `mt 2250`)
 
 Pins appear and disappear automatically.
 
-## Dashboard
+## Dashboard card
 
-The integration has no card of its own: it uses the built-in map and Markdown cards. Add a card in **Edit dashboard → Add card → Manual** and paste:
+The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with colours and icons by type. Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+
+Go to **Edit dashboard → Add card** and search for **Digitraffic**, or choose **Manual** and paste:
 
 ```yaml
-type: vertical-stack
-cards:
-  - type: map
-    title: Traffic messages
-    hours_to_show: 0
-    default_zoom: 9
-    geo_location_sources:
-      - digitraffic
-    entities:
-      - zone.home
-  - type: markdown
-    content: >-
-      {% set s = 'sensor.home_active_incidents' %}
-      **{{ states(s) }} active incidents** ({{ state_attr(s, 'accidents') }} accidents)
-
-      {% for i in state_attr(s, 'incidents') or [] %}
-      - {{ '🚨' if 'accident' in i.type else '⚠️' }} **{{ i.title }}** · {{ i.distance_km }} km
-      {% endfor %}
+type: custom:digitraffic-card
+entity: sensor.home_active_incidents
+title: Traffic near home
+max_rows: 5
+show_map: true
+map_height: 220
+types:
+  - accident
+  - closure
+  - other
 ```
 
-Change `sensor.home_active_incidents` if you named the area something other than Home.
+Change `sensor.home_active_incidents` if you named the area something other than Home. Every option can also be set in the card's visual editor. All options are listed in the [card's documentation](https://github.com/PilcQ/ha-digitraffic-card#options).
 
 ## Automation examples
 
