@@ -5,7 +5,7 @@
 [![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-digitraffic&category=integration)
 [![GitHub release](https://img.shields.io/github/v/release/PilcQ/ha-digitraffic)](https://github.com/PilcQ/ha-digitraffic/releases)
 [![License](https://img.shields.io/github/license/PilcQ/ha-digitraffic)](LICENSE)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.2%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Installations](https://img.shields.io/badge/dynamic/json?label=installations&query=%24.digitraffic.total&url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&color=41BDF5&logo=homeassistant&logoColor=white)](https://analytics.home-assistant.io/custom_integrations.json)
 [![Last commit](https://img.shields.io/github/last-commit/PilcQ/ha-digitraffic)](https://github.com/PilcQ/ha-digitraffic/commits/main)
 [![Issues](https://img.shields.io/github/issues/PilcQ/ha-digitraffic)](https://github.com/PilcQ/ha-digitraffic/issues)
