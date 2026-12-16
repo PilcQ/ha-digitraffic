@@ -1,6 +1,13 @@
 name: Release
 
 on:
+  # One click in the Actions tab: creates the tag, the release and the zip.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without v, for example 0.1.0"
+        required: true
+  # A release made by hand in the GitHub UI still gets the zip attached.
   release:
     types: [published]
 
@@ -9,15 +16,29 @@ permissions:
 
 jobs:
   release:
-    name: Build and attach digitraffic.zip
+    name: Build and publish digitraffic.zip
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set version from tag
+      - name: Resolve version
+        id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          jq --arg v "$version" '.version = $v' custom_components/digitraffic/manifest.json > manifest.tmp
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Set version in manifest
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          jq --arg v "$VERSION" '.version = $v' custom_components/digitraffic/manifest.json > manifest.tmp
           mv manifest.tmp custom_components/digitraffic/manifest.json
 
       - name: Build zip
@@ -25,7 +46,20 @@ jobs:
           cd custom_components/digitraffic
           zip -r "$GITHUB_WORKSPACE/digitraffic.zip" . -x "__pycache__/*" "*.pyc"
 
-      - name: Upload to release
+      - name: Create release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          gh release create "$TAG" digitraffic.zip \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes \
+            --latest
+
+      - name: Upload to existing release
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$GITHUB_REF_NAME" digitraffic.zip --clobber
