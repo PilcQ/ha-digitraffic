@@ -66,8 +66,8 @@ Road numbers may be written with a prefix (`Vt 3`, `kt 50`, `st 130`, `mt 2250`)
 
 | Entity | Description |
 | --- | --- |
-| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20) |
-| `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `external_id` |
+| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20, each with `title`, `type`, `category`, `road`, `distance_km`, `situation_id`) |
+| `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `category` (`accident`, `closure` or `other`), `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max` (minutes), `detour`, `external_id`. Pins belong to the same device as the area's sensor |
 
 Pins appear and disappear automatically.
 
@@ -121,7 +121,7 @@ actions:
         {{ trigger.event.data.features | join(', ') }}
 ```
 
-Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `latitude`, `longitude` and `distance_km`.
+Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `category`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max`, `detour`, `latitude`, `longitude` and `distance_km`.
 
 ## Data and attribution
 

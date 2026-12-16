@@ -12,6 +12,12 @@ from typing import Any
 EARTH_RADIUS_KM = 6371.0088
 
 _ROAD_PREFIX = re.compile(r"^(vt|kt|st|mt|tie|road|valtatie|kantatie)\s*", re.IGNORECASE)
+_DETOUR = re.compile(r"kiertotie|detour", re.IGNORECASE)
+_ISO_DURATION = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:\d+(?:\.\d+)?S)?)?$")
+
+CATEGORY_ACCIDENT = "accident"
+CATEGORY_CLOSURE = "closure"
+CATEGORY_OTHER = "other"
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -56,6 +62,42 @@ def _parse_dt(value: str | None) -> datetime | None:
         return None
 
 
+def _iso_minutes(value: Any) -> int | None:
+    """Return the minutes of an ISO 8601 duration such as PT1H30M."""
+    if not isinstance(value, str) or not (match := _ISO_DURATION.match(value)):
+        return None
+    days, hours, minutes = (int(g) if g else 0 for g in match.groups())
+    total = days * 1440 + hours * 60 + minutes
+    return total or None
+
+
+def _parse_estimated_duration(
+    time_info: dict[str, Any],
+) -> tuple[str | None, int | None, int | None]:
+    """Return the informal text and the min/max minutes of an estimated duration."""
+    est = time_info.get("estimatedDuration")
+    if not isinstance(est, dict):
+        return None, None, None
+    informal = str(est.get("informal") or "").strip() or None
+    return informal, _iso_minutes(est.get("minimum")), _iso_minutes(est.get("maximum"))
+
+
+def _find_detour(features: list[dict[str, Any]], comment: str | None) -> str | None:
+    """Return the detour instructions of an announcement, if any."""
+    described = [
+        str(f["description"]).strip()
+        for f in features
+        if f.get("description") and _DETOUR.search(f"{f.get('name', '')} {f['description']}")
+    ]
+    if described:
+        return described[0]
+    for line in (comment or "").splitlines():
+        if _DETOUR.search(line):
+            return line.strip()
+    named = [str(f.get("name")).strip() for f in features if _DETOUR.search(str(f.get("name", "")))]
+    return named[0] if named else None
+
+
 def parse_road_filter(text: str | None) -> tuple[frozenset[int], tuple[str, ...]]:
     """Parse a road filter like 'Vt 3, 50, Kehä III' into numbers and names."""
     numbers: set[int] = set()
@@ -94,6 +136,10 @@ class Incident:
     latitude: float | None = None
     longitude: float | None = None
     distance_km: float | None = None
+    detour: str | None = None
+    estimated_duration: str | None = None
+    estimated_duration_min: int | None = None
+    estimated_duration_max: int | None = None
 
     @property
     def is_accident(self) -> bool:
@@ -101,6 +147,16 @@ class Incident:
         return "accident" in self.announcement_type.lower() or any(
             "onnettomuus" in f.lower() for f in self.features
         )
+
+    @property
+    def category(self) -> str:
+        """Return accident, closure or other, used for icons and card colours."""
+        if self.is_accident:
+            return CATEGORY_ACCIDENT
+        text = " ".join([self.title, *self.features]).lower()
+        if "suljettu" in text or "closed" in text:
+            return CATEGORY_CLOSURE
+        return CATEGORY_OTHER
 
     @property
     def road(self) -> int | None:
@@ -136,6 +192,7 @@ class Incident:
             "situation_id": self.situation_id,
             "version": self.version,
             "type": self.announcement_type,
+            "category": self.category,
             "title": self.title,
             "description": self.description,
             "comment": self.comment,
@@ -145,6 +202,10 @@ class Incident:
             "municipality": self.municipalities[0] if self.municipalities else None,
             "start_time": self.start_time.isoformat() if self.start_time else None,
             "end_time": self.end_time.isoformat() if self.end_time else None,
+            "estimated_duration": self.estimated_duration,
+            "estimated_duration_min": self.estimated_duration_min,
+            "estimated_duration_max": self.estimated_duration_max,
+            "detour": self.detour,
             "latitude": self.latitude,
             "longitude": self.longitude,
             "distance_km": self.distance_km,
@@ -190,14 +251,18 @@ def parse_feature(feature: dict[str, Any], language: str = "fi") -> Incident | N
         if (mun := point.get("municipality")) and mun not in municipalities:
             municipalities.append(mun)
 
+    raw_features = [f for f in ann.get("features") or [] if isinstance(f, dict)]
+    comment = (ann.get("comment") or "").strip() or None
+    informal, est_min, est_max = _parse_estimated_duration(time_info)
+
     return Incident(
         situation_id=situation_id,
         version=int(props.get("version") or 0),
         announcement_type=str(props.get("trafficAnnouncementType") or "general"),
         title=str(ann.get("title") or situation_id).strip(),
         description=(ann.get("location") or {}).get("description"),
-        comment=(ann.get("comment") or "").strip() or None,
-        features=[_feature_text(f) for f in ann.get("features") or [] if f.get("name")],
+        comment=comment,
+        features=[_feature_text(f) for f in raw_features if f.get("name")],
         roads=roads,
         road_names=road_names,
         municipalities=municipalities,
@@ -206,6 +271,10 @@ def parse_feature(feature: dict[str, Any], language: str = "fi") -> Incident | N
         release_time=_parse_dt(props.get("releaseTime")),
         version_time=_parse_dt(props.get("versionTime")),
         points=list(_iter_points(feature.get("geometry"))),
+        detour=_find_detour(raw_features, comment),
+        estimated_duration=informal,
+        estimated_duration_min=est_min,
+        estimated_duration_max=est_max,
     )
 
 
