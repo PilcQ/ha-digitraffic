@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Digitraffic traffic messages",
+        "description": "Show Fintraffic traffic announcements (accidents, closures, other disruptions) near a location as pins on the map.",
+        "data": {
+          "name": "Name",
+          "location": "Location",
+          "radius": "Radius",
+          "roads": "Roads",
+          "accidents_only": "Accidents only",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "name": "Name for this area, for example Home or Work.",
+          "location": "Centre point for the radius filter and distances.",
+          "radius": "Only show incidents within this distance. 0 means the whole of Finland.",
+          "roads": "Optional, comma separated. Road numbers or names, for example: 3, Vt 4, Kehä III. Leave empty for all roads.",
+          "accidents_only": "Only show accident reports.",
+          "scan_interval": "How often to poll Digitraffic, in minutes."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Digitraffic."
+    },
+    "abort": {
+      "already_configured": "An area with this name is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Digitraffic options",
+        "data": {
+          "location": "Location",
+          "radius": "Radius",
+          "roads": "Roads",
+          "accidents_only": "Accidents only",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "location": "Centre point for the radius filter and distances.",
+          "radius": "Only show incidents within this distance. 0 means the whole of Finland.",
+          "roads": "Optional, comma separated. Road numbers or names, for example: 3, Vt 4, Kehä III. Leave empty for all roads.",
+          "accidents_only": "Only show accident reports.",
+          "scan_interval": "How often to poll Digitraffic, in minutes."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_incidents": {
+        "name": "Active incidents"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Error fetching Digitraffic data: {error}"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Digitraffic-liikennetiedotteet",
+        "description": "Näytä Fintrafficin liikennetiedotteet (onnettomuudet, sulut ja muut häiriöt) sijainnin lähellä nastoina kartalla.",
+        "data": {
+          "name": "Nimi",
+          "location": "Sijainti",
+          "radius": "Säde",
+          "roads": "Tiet",
+          "accidents_only": "Vain onnettomuudet",
+          "scan_interval": "Päivitysväli"
+        },
+        "data_description": {
+          "name": "Alueen nimi, esimerkiksi Koti tai Työ.",
+          "location": "Keskipiste, josta säde ja etäisyydet lasketaan.",
+          "radius": "Näytä vain tämän etäisyyden sisällä olevat häiriöt. 0 tarkoittaa koko Suomea.",
+          "roads": "Valinnainen, pilkuilla eroteltuna. Tienumerot tai nimet, esimerkiksi: 3, Vt 4, Kehä III. Tyhjä tarkoittaa kaikkia teitä.",
+          "accidents_only": "Näytä vain onnettomuustiedotteet.",
+          "scan_interval": "Kuinka usein Digitrafficilta haetaan tiedot, minuutteina."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Yhteys Digitrafficiin epäonnistui."
+    },
+    "abort": {
+      "already_configured": "Tämän niminen alue on jo määritetty."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Digitraffic-asetukset",
+        "data": {
+          "location": "Sijainti",
+          "radius": "Säde",
+          "roads": "Tiet",
+          "accidents_only": "Vain onnettomuudet",
+          "scan_interval": "Päivitysväli"
+        },
+        "data_description": {
+          "location": "Keskipiste, josta säde ja etäisyydet lasketaan.",
+          "radius": "Näytä vain tämän etäisyyden sisällä olevat häiriöt. 0 tarkoittaa koko Suomea.",
+          "roads": "Valinnainen, pilkuilla eroteltuna. Tienumerot tai nimet, esimerkiksi: 3, Vt 4, Kehä III. Tyhjä tarkoittaa kaikkia teitä.",
+          "accidents_only": "Näytä vain onnettomuustiedotteet.",
+          "scan_interval": "Kuinka usein Digitrafficilta haetaan tiedot, minuutteina."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_incidents": {
+        "name": "Aktiiviset häiriöt"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Virhe haettaessa Digitraffic-tietoja: {error}"
+    }
+  }
+}

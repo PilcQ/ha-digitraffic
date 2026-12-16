@@ -1,0 +1,1950 @@
+{
+ "type": "FeatureCollection",
+ "dataUpdatedTime": "2026-12-16T18:53:11.013Z",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       24.2795,
+       65.83765
+      ],
+      [
+       24.27845,
+       65.83756
+      ],
+      [
+       24.27792,
+       65.83751
+      ],
+      [
+       24.27637,
+       65.83736
+      ],
+      [
+       24.27376,
+       65.83708
+      ],
+      [
+       24.27186,
+       65.83686
+      ],
+      [
+       24.26993,
+       65.83662
+      ],
+      [
+       24.2676,
+       65.83632
+      ],
+      [
+       24.26634,
+       65.83619
+      ],
+      [
+       24.26431,
+       65.83602
+      ],
+      [
+       24.26223,
+       65.8359
+      ],
+      [
+       24.2603,
+       65.83583
+      ],
+      [
+       24.25804,
+       65.83581
+      ],
+      [
+       24.2563,
+       65.83584
+      ],
+      [
+       24.25433,
+       65.83591
+      ],
+      [
+       24.25249,
+       65.83602
+      ],
+      [
+       24.25098,
+       65.83614
+      ],
+      [
+       24.24892,
+       65.83635
+      ],
+      [
+       24.24671,
+       65.83664
+      ],
+      [
+       24.24484,
+       65.8369
+      ],
+      [
+       24.24313,
+       65.83713
+      ],
+      [
+       24.24104,
+       65.83737
+      ],
+      [
+       24.2385,
+       65.83757
+      ],
+      [
+       24.23618,
+       65.83769
+      ],
+      [
+       24.23277,
+       65.83776
+      ],
+      [
+       24.23029,
+       65.83779
+      ],
+      [
+       24.22881,
+       65.83784
+      ],
+      [
+       24.22648,
+       65.83797
+      ],
+      [
+       24.2242,
+       65.83815
+      ],
+      [
+       24.22285,
+       65.8383
+      ],
+      [
+       24.22168,
+       65.83843
+      ],
+      [
+       24.22002,
+       65.83864
+      ],
+      [
+       24.2182,
+       65.83887
+      ],
+      [
+       24.21545,
+       65.83921
+      ],
+      [
+       24.21273,
+       65.83955
+      ],
+      [
+       24.21076,
+       65.8398
+      ],
+      [
+       24.20794,
+       65.84015
+      ],
+      [
+       24.2062,
+       65.84037
+      ],
+      [
+       24.20519,
+       65.84049
+      ],
+      [
+       24.20385,
+       65.84062
+      ],
+      [
+       24.20245,
+       65.84079
+      ],
+      [
+       24.20001,
+       65.84109
+      ],
+      [
+       24.19957,
+       65.84115
+      ],
+      [
+       24.19935,
+       65.84126
+      ],
+      [
+       24.19934,
+       65.84127
+      ]
+     ],
+     [
+      [
+       24.19815,
+       65.84161
+      ],
+      [
+       24.19801,
+       65.8416
+      ]
+     ],
+     [
+      [
+       24.27977,
+       65.83753
+      ],
+      [
+       24.27844,
+       65.83741
+      ],
+      [
+       24.27716,
+       65.83729
+      ],
+      [
+       24.27448,
+       65.83701
+      ],
+      [
+       24.27166,
+       65.83668
+      ],
+      [
+       24.26893,
+       65.83634
+      ],
+      [
+       24.26714,
+       65.83613
+      ],
+      [
+       24.26464,
+       65.8359
+      ],
+      [
+       24.26358,
+       65.83583
+      ],
+      [
+       24.26249,
+       65.83577
+      ],
+      [
+       24.26039,
+       65.83569
+      ],
+      [
+       24.25811,
+       65.83567
+      ],
+      [
+       24.25581,
+       65.83571
+      ],
+      [
+       24.25424,
+       65.83577
+      ],
+      [
+       24.25195,
+       65.83591
+      ],
+      [
+       24.25076,
+       65.836
+      ],
+      [
+       24.24904,
+       65.83618
+      ],
+      [
+       24.2467,
+       65.83648
+      ],
+      [
+       24.24539,
+       65.83667
+      ],
+      [
+       24.24337,
+       65.83695
+      ],
+      [
+       24.24231,
+       65.83708
+      ],
+      [
+       24.24089,
+       65.83723
+      ],
+      [
+       24.23788,
+       65.83746
+      ],
+      [
+       24.23578,
+       65.83756
+      ],
+      [
+       24.23296,
+       65.83761
+      ],
+      [
+       24.23036,
+       65.83765
+      ],
+      [
+       24.22798,
+       65.83773
+      ],
+      [
+       24.22542,
+       65.8379
+      ],
+      [
+       24.22361,
+       65.83806
+      ],
+      [
+       24.2223,
+       65.83821
+      ],
+      [
+       24.22,
+       65.83849
+      ],
+      [
+       24.21883,
+       65.83864
+      ],
+      [
+       24.21597,
+       65.83899
+      ],
+      [
+       24.21438,
+       65.83919
+      ],
+      [
+       24.21252,
+       65.83943
+      ],
+      [
+       24.21098,
+       65.83962
+      ],
+      [
+       24.20855,
+       65.83992
+      ],
+      [
+       24.206,
+       65.84025
+      ],
+      [
+       24.20472,
+       65.84041
+      ],
+      [
+       24.20293,
+       65.84063
+      ],
+      [
+       24.20087,
+       65.84089
+      ],
+      [
+       24.20005,
+       65.84097
+      ],
+      [
+       24.19957,
+       65.84098
+      ],
+      [
+       24.19889,
+       65.84096
+      ],
+      [
+       24.19889,
+       65.84096
+      ]
+     ],
+     [
+      [
+       24.19763,
+       65.84126
+      ],
+      [
+       24.19757,
+       65.84131
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474957",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "preliminary accident report",
+    "version": 1,
+    "releaseTime": "2026-12-16T18:42:46.453Z",
+    "versionTime": "2026-12-16T18:42:46.388Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 29, eli Kemi -Tornio moottoritie, Tornio. Ensitiedote liikenneonnettomuudesta. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 29, eli Kemi -Tornio moottoritie, Tornio.\nTarkempi paikka: Välillä Kyläjoen liittymä - Röyttän kiertoliittymä."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Tornio",
+         "province": "Lappi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 29,
+          "roadSection": 2,
+          "distance": 8
+         },
+         "roadName": "Kemi -Tornio moottoritie",
+         "alertCLocation": {
+          "locationCode": 37496,
+          "name": "Kyläjoen liittymä",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Tornio",
+         "province": "Lappi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 29,
+          "roadSection": 3,
+          "distance": 6
+         },
+         "roadName": "Kemi -Tornio moottoritie",
+         "alertCLocation": {
+          "locationCode": 37497,
+          "name": "Röyttän kiertoliittymä",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "CxFGLi7RhgEXVNcaAdECaB0b",
+       "secondaryBinary": "CxEzHS7SWgIIWStH/jwBdxko"
+      },
+      "features": [
+       {
+        "name": "Onnettomuus"
+       }
+      ],
+      "roadWorkPhases": [],
+      "timeAndDuration": {
+       "startTime": "2026-12-16T18:42:00.000Z",
+       "endTime": "2026-12-16T19:12:46.394Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-16T18:43:11.016Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       24.9201,
+       67.64664
+      ],
+      [
+       24.92028,
+       67.64623
+      ],
+      [
+       24.92041,
+       67.64587
+      ],
+      [
+       24.92055,
+       67.64483
+      ],
+      [
+       24.92056,
+       67.64449
+      ],
+      [
+       24.92051,
+       67.64362
+      ],
+      [
+       24.92048,
+       67.64292
+      ],
+      [
+       24.92042,
+       67.64197
+      ],
+      [
+       24.92042,
+       67.64139
+      ],
+      [
+       24.92059,
+       67.6406
+      ],
+      [
+       24.92084,
+       67.64008
+      ],
+      [
+       24.92132,
+       67.63938
+      ],
+      [
+       24.92187,
+       67.63881
+      ],
+      [
+       24.92263,
+       67.63818
+      ],
+      [
+       24.92377,
+       67.63741
+      ],
+      [
+       24.92487,
+       67.63666
+      ],
+      [
+       24.92636,
+       67.63559
+      ],
+      [
+       24.92741,
+       67.63472
+      ],
+      [
+       24.92866,
+       67.6336
+      ],
+      [
+       24.92976,
+       67.63239
+      ],
+      [
+       24.93089,
+       67.63092
+      ],
+      [
+       24.93175,
+       67.62951
+      ],
+      [
+       24.93208,
+       67.62882
+      ],
+      [
+       24.93231,
+       67.6282
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474956",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "accident report",
+    "version": 1,
+    "releaseTime": "2026-12-16T18:30:36.906Z",
+    "versionTime": "2026-12-16T18:30:36.880Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 79, Kittilä. Liikennetiedote onnettomuudesta. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 79 välillä Kittilä - Kittilä, Kittilä.\nTarkempi paikka: Paikasta Kittilä, vaikutusalue 2,2 km, suuntaan Kaukonen."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Kittilä",
+         "province": "Lappi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 79,
+          "roadSection": 30,
+          "distance": 2757
+         },
+         "alertCLocation": {
+          "locationCode": 3369,
+          "name": "Kittilä",
+          "distance": 3
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Kittilä",
+         "province": "Lappi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 79,
+          "roadSection": 30,
+          "distance": 605
+         },
+         "alertCLocation": {
+          "locationCode": 3368,
+          "name": "Kaukonen",
+          "distance": 15695
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "CxG4kTAaswsvJgTe+IYLfwAI",
+       "secondaryBinary": "CxG61jAXNws/JvsiB3oLbwgA"
+      },
+      "features": [
+       {
+        "name": "Onnettomuus"
+       },
+       {
+        "name": "Onnettomuuspaikan pelastus- ja raivaustyöt käynnissä"
+       },
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Kiertotie Vanhatie kautta.",
+      "timeAndDuration": {
+       "startTime": "2026-12-16T18:27:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-16T18:31:01.014Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58649,
+     61.55163
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474936",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 39,
+    "releaseTime": "2026-12-16T15:04:58.779Z",
+    "versionTime": "2026-12-16T18:52:55.218Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 15169, eli Viljakansaarentie, Puumala. Liikennetiedote. Tilanne muuttunut. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 15169, eli Viljakansaarentie, Puumala.\nTarkempi paikka: Rongonsalmen lossi."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Puumala",
+         "province": "Etelä-Savo",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 15169,
+          "roadSection": 6,
+          "distance": 4690
+         },
+         "roadName": "Viljakansaarentie",
+         "alertCLocation": {
+          "locationCode": 28409,
+          "name": "Rongonsalmen lossi",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "IxRUBCvFIg=="
+      },
+      "features": [
+       {
+        "name": "Lauttaliikenne keskeytetään huoltotyön ajaksi"
+       }
+      ],
+      "roadWorkPhases": [],
+      "timeAndDuration": {
+       "startTime": "2026-12-16T16:00:00.000Z",
+       "endTime": "2026-12-16T20:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-16T18:53:11.013Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       21.51797,
+       61.13419
+      ],
+      [
+       21.51729,
+       61.13419
+      ],
+      [
+       21.51655,
+       61.13412
+      ],
+      [
+       21.51565,
+       61.13396
+      ],
+      [
+       21.51402,
+       61.13363
+      ],
+      [
+       21.51243,
+       61.13344
+      ],
+      [
+       21.5116,
+       61.1334
+      ],
+      [
+       21.51073,
+       61.13339
+      ],
+      [
+       21.50998,
+       61.13341
+      ],
+      [
+       21.50944,
+       61.13345
+      ],
+      [
+       21.50942,
+       61.13345
+      ]
+     ],
+     [
+      [
+       21.50942,
+       61.13345
+      ],
+      [
+       21.50924,
+       61.13345
+      ],
+      [
+       21.50834,
+       61.13355
+      ],
+      [
+       21.50785,
+       61.13362
+      ],
+      [
+       21.50785,
+       61.13362
+      ]
+     ],
+     [
+      [
+       21.52009,
+       61.13326
+      ],
+      [
+       21.51978,
+       61.13353
+      ],
+      [
+       21.5195,
+       61.13371
+      ],
+      [
+       21.51912,
+       61.13387
+      ],
+      [
+       21.51883,
+       61.13397
+      ],
+      [
+       21.51836,
+       61.1341
+      ],
+      [
+       21.51811,
+       61.13415
+      ],
+      [
+       21.51797,
+       61.13419
+      ]
+     ],
+     [
+      [
+       21.50942,
+       61.13345
+      ],
+      [
+       21.50923,
+       61.13349
+      ],
+      [
+       21.50787,
+       61.13369
+      ]
+     ],
+     [
+      [
+       21.52021,
+       61.13331
+      ],
+      [
+       21.51956,
+       61.13377
+      ],
+      [
+       21.51921,
+       61.13392
+      ],
+      [
+       21.51851,
+       61.13412
+      ],
+      [
+       21.51805,
+       61.13418
+      ],
+      [
+       21.51797,
+       61.13419
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474807",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 7,
+    "releaseTime": "2026-12-16T05:01:51.616Z",
+    "versionTime": "2026-12-16T05:01:51.431Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 12, Rauma. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 12 välillä Rauma - Tampere, Rauma.\nTarkempi paikka: Paikasta Rauma 1,1 km, vaikutusalue 500 m, suuntaan Hakunintien kiertoliittymä."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Rauma",
+         "province": "Satakunta",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 12,
+          "roadSection": 101,
+          "distance": 2482
+         },
+         "alertCLocation": {
+          "locationCode": 1958,
+          "name": "Rauma",
+          "distance": 1109
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Rauma",
+         "province": "Satakunta",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 12,
+          "roadSection": 101,
+          "distance": 1996
+         },
+         "alertCLocation": {
+          "locationCode": 1957,
+          "name": "Hakunintien kiertoliittymä",
+          "distance": 1996
+         }
+        },
+        "direction": "both"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "Cw9NqCt49wIdDPsXADECaQMC",
+       "secondaryBinary": "Cw9LWyt5CwIJDATf/9ICfQMD"
+      },
+      "features": [
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       },
+       {
+        "name": "Tapahtumapaikalla on käytössä kiertotie"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Siltatyö.\nKatuverkkoa käyttävä kiertotie: Hakunintie > Kairakatu > Isometsäntie > Pyynpäänkatu > Raumanmerenkatu > Hakunintie.\n\n",
+      "timeAndDuration": {
+       "startTime": "2026-12-16T06:00:00.000Z",
+       "endTime": "2026-12-18T21:55:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-16T05:02:11.014Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.12366,
+     61.19339
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474690",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 29,
+    "releaseTime": "2026-12-15T05:08:32.927Z",
+    "versionTime": "2026-12-15T05:08:32.793Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 14112, eli Vappulantie, Hämeenlinna. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 14112, eli Vappulantie, Hämeenlinna.\nTarkempi paikka: Paikasta Juuvinmaan tienhaara 3,9 km, suuntaan Opistontie."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Hämeenlinna",
+         "province": "Kanta-Häme",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 14112,
+          "roadSection": 2,
+          "distance": 3858
+         },
+         "roadName": "Vappulantie",
+         "alertCLocation": {
+          "locationCode": 26788,
+          "name": "Juuvinmaan tienhaara",
+          "distance": 3858
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Hämeenlinna",
+         "province": "Kanta-Häme",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 14112,
+          "roadSection": 2,
+          "distance": 3858
+         },
+         "roadName": "Vappulantie",
+         "alertCLocation": {
+          "locationCode": 38814,
+          "name": "Opistontie",
+          "distance": 985
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "IxHdoCuD6w=="
+      },
+      "features": [
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Tien rakenteen parannustyö.",
+      "timeAndDuration": {
+       "startTime": "2026-12-15T06:00:00.000Z",
+       "endTime": "2026-12-18T14:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-15T05:09:01.010Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       22.29653,
+       60.45146
+      ],
+      [
+       22.29717,
+       60.451
+      ],
+      [
+       22.29897,
+       60.44971
+      ],
+      [
+       22.30028,
+       60.44883
+      ],
+      [
+       22.30243,
+       60.44757
+      ],
+      [
+       22.30474,
+       60.44637
+      ],
+      [
+       22.30748,
+       60.44495
+      ],
+      [
+       22.30866,
+       60.44434
+      ],
+      [
+       22.31185,
+       60.44257
+      ],
+      [
+       22.31337,
+       60.44164
+      ],
+      [
+       22.3142,
+       60.44109
+      ],
+      [
+       22.31572,
+       60.43996
+      ],
+      [
+       22.31678,
+       60.43906
+      ],
+      [
+       22.31869,
+       60.43732
+      ],
+      [
+       22.31892,
+       60.43709
+      ]
+     ],
+     [
+      [
+       22.29633,
+       60.45138
+      ],
+      [
+       22.2982,
+       60.45004
+      ],
+      [
+       22.29877,
+       60.44964
+      ],
+      [
+       22.29972,
+       60.44895
+      ],
+      [
+       22.30162,
+       60.44783
+      ],
+      [
+       22.30357,
+       60.4468
+      ],
+      [
+       22.3066,
+       60.44523
+      ],
+      [
+       22.30757,
+       60.44473
+      ],
+      [
+       22.31039,
+       60.44324
+      ],
+      [
+       22.31209,
+       60.44222
+      ],
+      [
+       22.31283,
+       60.44174
+      ],
+      [
+       22.31402,
+       60.44094
+      ],
+      [
+       22.31502,
+       60.44023
+      ],
+      [
+       22.31625,
+       60.43926
+      ],
+      [
+       22.31682,
+       60.43879
+      ],
+      [
+       22.31779,
+       60.43791
+      ],
+      [
+       22.31874,
+       60.43693
+      ],
+      [
+       22.31874,
+       60.43693
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474674",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-12-11T06:45:09.727Z",
+    "versionTime": "2026-12-11T06:45:09.711Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 1, eli Helsingintie, Turku. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 1, eli Helsingintie, Turku.\nTarkempi paikka: Välillä Kupittaa - Jaanin liittymä. Kalevanrampista noin 40 metriä suuntaan Helsinki."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Turku",
+         "province": "Varsinais-Suomi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 1,
+          "roadSection": 36,
+          "distance": 2000
+         },
+         "roadName": "Helsingintie",
+         "alertCLocation": {
+          "locationCode": 870,
+          "name": "Kupittaa",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Turku",
+         "province": "Varsinais-Suomi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 1,
+          "roadSection": 36,
+          "distance": 1
+         },
+         "roadName": "Helsingintie",
+         "alertCLocation": {
+          "locationCode": 868,
+          "name": "Jaanin liittymä",
+          "distance": 0
+         }
+        },
+        "direction": "both"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "Cw/a1ir85wINKgox+NsBfQQr",
+       "secondaryBinary": "Cw/ffir5vgEdGvnBBIwjnhb6tgOoAm01Yw=="
+      },
+      "features": [
+       {
+        "name": "Ajokaistoja suljettu liikenteeltä"
+       },
+       {
+        "name": "Ajoneuvon suurin sallittu korkeus",
+        "quantity": 4.1,
+        "unit": "m"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Poikkeavat liikennejärjestelyt",
+      "timeAndDuration": {
+       "startTime": "2026-12-13T22:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "turku.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-11T06:45:31.081Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.92347,
+     66.57858
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50474640",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-12-10T14:00:23.341Z",
+    "versionTime": "2026-12-10T14:00:23.319Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 9452, Kemijärvi. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 9452 välillä Kervinen - Räisälä, Kemijärvi.\nTarkempi paikka: Räisälä lossilaituri."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Kemijärvi",
+         "province": "Lappi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 9452,
+          "roadSection": 1,
+          "distance": 7123
+         },
+         "alertCLocation": {
+          "locationCode": 5872,
+          "name": "Räisälä lossilaituri",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "IxPbUC9YRA=="
+      },
+      "features": [
+       {
+        "name": "Lauttaliikenne on keskeytetty"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": " Liikennöinti on keskeytetty talvikauden ajaksi.",
+      "timeAndDuration": {
+       "startTime": "2026-12-10T14:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-10T14:00:41.010Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       22.72063,
+       60.72378
+      ],
+      [
+       22.7206,
+       60.7236
+      ],
+      [
+       22.72037,
+       60.7232
+      ],
+      [
+       22.72001,
+       60.72275
+      ],
+      [
+       22.72,
+       60.72273
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50473659",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-11-16T06:03:43.782Z",
+    "versionTime": "2026-11-16T06:03:43.692Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 2250, Pöytyä. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 2250 välillä Tarvasjoki - Pöytyä, Pöytyä.\nTarkempi paikka: Paikasta Karhunoja, vaikutusalue 100 m, suuntaan Karhunojantie. Karhunojan silta."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Pöytyä",
+         "province": "Varsinais-Suomi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 2250,
+          "roadSection": 12,
+          "distance": 2431
+         },
+         "alertCLocation": {
+          "locationCode": 42333,
+          "name": "Karhunoja",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Pöytyä",
+         "province": "Varsinais-Suomi",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 2250,
+          "roadSection": 12,
+          "distance": 2307
+         },
+         "alertCLocation": {
+          "locationCode": 42332,
+          "name": "Karhunojantie",
+          "distance": 2306
+         }
+        },
+        "direction": "both"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "CxAoKysubhtwBv95/rUbPbE=",
+       "secondaryBinary": "CxAn7Cst0xt9BgCHAUsbcLEB"
+      },
+      "features": [
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       },
+       {
+        "name": "Tapahtumapaikalla on käytössä kiertotie"
+       },
+       {
+        "name": "Kiertotien kuvaus",
+        "description": "Kiertotie teiden VT 9 ja MT 2254 kautta"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Siltatyö\nSilta on suljettu liikenteeltä 16.11.-31.12.\n",
+      "timeAndDuration": {
+       "startTime": "2026-11-16T06:01:00.000Z",
+       "endTime": "2026-12-30T22:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "turku.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-11-16T06:04:11.011Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.84987,
+     61.55488
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50465931",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 18,
+    "releaseTime": "2026-06-15T10:27:26.930Z",
+    "versionTime": "2026-12-11T13:21:55.618Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 15147, eli Hirvensalon tie, Mikkeli. Liikennetiedote. Tilanne muuttunut. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Tie 15147, eli Hirvensalon tie, Mikkeli.\nTarkempi paikka: Kuparovirran lossi."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Mikkeli",
+         "province": "Etelä-Savo",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 15147,
+          "roadSection": 2,
+          "distance": 0
+         },
+         "roadName": "Hirvensalon tie",
+         "alertCLocation": {
+          "locationCode": 28355,
+          "name": "Kuparovirran lossi",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "locationOpenLr": {
+       "binary": "IxPN6yvFug=="
+      },
+      "features": [
+       {
+        "name": "Lautan kantavuus on muuttunut"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Käytössä 44 tonnin lossi. Ajoneuvon max pituus 25 m. \nLautta ei voi kuljettaa raskasta liikennettä kovan tuulen vuoksi.",
+      "timeAndDuration": {
+       "startTime": "2026-12-11T11:30:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "tampere.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-12-11T13:22:21.012Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      23.77267,
+      61.49496
+     ],
+     [
+      23.77167,
+      61.49855
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50465150",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-06-01T04:15:05.563Z",
+    "versionTime": "2026-06-01T04:15:05.504Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Rautatienkatu, Tampere. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Rautatienkatu, Tampere.\nTarkempi paikka: Välillä Vuolteenkatu - Itsenäisyydenkatu."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Rautatienkatu",
+         "alertCLocation": {
+          "locationCode": 11797,
+          "name": "Vuolteenkatu",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Rautatienkatu",
+         "alertCLocation": {
+          "locationCode": 38639,
+          "name": "Itsenäisyydenkatu",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "features": [
+       {
+        "name": "Liikennejärjestelyt ovat muuttuneet"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Ajokaistoja on suljettu liikenteeltä. \n\nLiikenne ohjataan Verkatehtaankadun risteyksen kohdalla vastakkaisen ajosuunnan kaistojen kautta kaksisuuntaisena.\n\nJalankulun ja pyöräilyn kulkuyhteyksiä on siirretty korvaaville reiteille. ",
+      "timeAndDuration": {
+       "startTime": "2026-06-01T04:00:00.000Z"
+      },
+      "sender": "Tampereen kaupunki"
+     }
+    ],
+    "contact": {},
+    "dataUpdatedTime": "2026-06-01T04:15:11.079Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      23.77585,
+      61.49888
+     ],
+     [
+      23.77957,
+      61.49892
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50465148",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-06-01T03:55:14.264Z",
+    "versionTime": "2026-06-01T03:55:14.246Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Itsenäisyydenkatu, Tampere. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Itsenäisyydenkatu, Tampere.\nTarkempi paikka: Välillä Murtokatu - Yliopistonkatu."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Itsenäisyydenkatu",
+         "alertCLocation": {
+          "locationCode": 38625,
+          "name": "Murtokatu",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Itsenäisyydenkatu",
+         "alertCLocation": {
+          "locationCode": 38626,
+          "name": "Yliopistonkatu",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "features": [
+       {
+        "name": "Liikennejärjestelyt ovat muuttuneet"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Itsenäisyydenkatu on muutettu yksisuuntaiseksi ajosuunnassa itä (Kaleva) välillä Murtokatu - Yliopistonkatu/Tammelan puistokatu. \n\nAjoyhteys Murtokadulle Tammelan puistokadun ja Vellamonkadun kautta.\n\nTammelan puistokadulla oikealle kääntyvä kaista on suljettu.\n",
+      "timeAndDuration": {
+       "startTime": "2026-06-01T03:00:00.000Z"
+      },
+      "sender": "Tampereen kaupunki"
+     }
+    ],
+    "contact": {},
+    "dataUpdatedTime": "2026-06-01T03:55:21.022Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      23.77169,
+      61.49853
+     ],
+     [
+      23.77585,
+      61.49888
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50465147",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 1,
+    "releaseTime": "2026-06-01T03:38:38.104Z",
+    "versionTime": "2026-06-01T03:38:38.089Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Itsenäisyydenkatu, Tampere. Liikennetiedote. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.45",
+       "description": "Itsenäisyydenkatu, Tampere.\nTarkempi paikka: Välillä Rautatienkatu - Murtokatu."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Itsenäisyydenkatu",
+         "alertCLocation": {
+          "locationCode": 38624,
+          "name": "Rautatienkatu",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Tampere",
+         "province": "Pirkanmaa",
+         "country": "Suomi",
+         "roadAddress": {},
+         "roadName": "Itsenäisyydenkatu",
+         "alertCLocation": {
+          "locationCode": 38625,
+          "name": "Murtokatu",
+          "distance": 0
+         }
+        },
+        "direction": "unknown"
+       }
+      },
+      "features": [
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       },
+       {
+        "name": "Liikenne saattaa ruuhkautua"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Itsenäisyydenkadun alikulku on suljettu liikenteeltä. Raitiotieliikenne kulkee normaalisti. Rautatienkadulla vasemmalle kääntyvä kaista on suljettu.",
+      "timeAndDuration": {
+       "startTime": "2026-06-01T03:00:00.000Z"
+      },
+      "sender": "Tampereen kaupunki"
+     }
+    ],
+    "contact": {},
+    "dataUpdatedTime": "2026-06-01T03:38:41.016Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       25.14635,
+       60.24513
+      ],
+      [
+       25.14865,
+       60.24375
+      ],
+      [
+       25.15232,
+       60.24173
+      ],
+      [
+       25.15592,
+       60.24004
+      ],
+      [
+       25.15872,
+       60.23832
+      ],
+      [
+       25.16041,
+       60.23717
+      ],
+      [
+       25.16141,
+       60.23583
+      ],
+      [
+       25.1617,
+       60.23431
+      ],
+      [
+       25.16135,
+       60.23207
+      ],
+      [
+       25.16167,
+       60.23053
+      ],
+      [
+       25.16332,
+       60.22876
+      ],
+      [
+       25.16604,
+       60.2269
+      ],
+      [
+       25.16604,
+       60.2269
+      ]
+     ],
+     [
+      [
+       25.14686,
+       60.24502
+      ],
+      [
+       25.14977,
+       60.24323
+      ],
+      [
+       25.15258,
+       60.24175
+      ],
+      [
+       25.15619,
+       60.24022
+      ],
+      [
+       25.16011,
+       60.23779
+      ],
+      [
+       25.16214,
+       60.23424
+      ],
+      [
+       25.16204,
+       60.23056
+      ],
+      [
+       25.16628,
+       60.22705
+      ],
+      [
+       25.16633,
+       60.22702
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "situationId": "GUID50459844",
+    "situationType": "traffic announcement",
+    "trafficAnnouncementType": "general",
+    "version": 222,
+    "releaseTime": "2026-01-05T15:12:43.389Z",
+    "versionTime": "2026-01-14T13:55:04.140Z",
+    "announcements": [
+     {
+      "language": "fi",
+      "title": "Tie 103, eli Vuosaaren satamatie, Helsinki. Liikennetiedote. Tilanne jatkuu. ",
+      "location": {
+       "countryCode": 6,
+       "locationTableNumber": 17,
+       "locationTableVersion": "1.11.44",
+       "description": "Tie 103, eli Vuosaaren satamatie, Helsinki.\nTarkempi paikka: Välillä Itäväylän liittymä - Vuosaaren tunnelin eteläpää. \n\nVuosaaren maantietunneli."
+      },
+      "locationDetails": {
+       "roadAddressLocation": {
+        "primaryPoint": {
+         "municipality": "Helsinki",
+         "province": "Uusimaa",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 103,
+          "roadSection": 1,
+          "distance": 1553
+         },
+         "roadName": "Vuosaaren satamatie",
+         "alertCLocation": {
+          "locationCode": 118,
+          "name": "Itäväylän liittymä",
+          "distance": 0
+         }
+        },
+        "secondaryPoint": {
+         "municipality": "Helsinki",
+         "province": "Uusimaa",
+         "country": "Suomi",
+         "roadAddress": {
+          "road": 103,
+          "roadSection": 1,
+          "distance": 3971
+         },
+         "roadName": "Vuosaaren satamatie",
+         "alertCLocation": {
+          "locationCode": 1777,
+          "name": "Vuosaaren tunnelin eteläpää",
+          "distance": 0
+         }
+        },
+        "direction": "both"
+       }
+      },
+      "features": [
+       {
+        "name": "Tie on suljettu liikenteeltä"
+       },
+       {
+        "name": "Paikalla on kiertotieopastus"
+       }
+      ],
+      "roadWorkPhases": [],
+      "comment": "Tunneli suljetaan 6.1.2026 noin vuoden kestävän remontin ajaksi.\n\nKiertotie: Itäväylä - Kallvikintie - Niinisaarentie - Vuosaaren satama",
+      "timeAndDuration": {
+       "startTime": "2026-01-06T04:00:00.000Z",
+       "endTime": "2026-12-31T22:00:00.000Z"
+      },
+      "additionalInformation": "Liikenne- ja kelitiedot verkossa: https://liikennetilanne.fintraffic.fi/",
+      "sender": "Fintraffic Tieliikennekeskus Helsinki"
+     }
+    ],
+    "contact": {
+     "phone": "02002100",
+     "email": "helsinki.liikennekeskus@fintraffic.fi"
+    },
+    "dataUpdatedTime": "2026-01-14T13:55:11.010Z"
+   }
+  }
+ ]
+}

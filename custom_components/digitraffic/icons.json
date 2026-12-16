@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "active_incidents": {
+        "default": "mdi:car-emergency"
+      }
+    }
+  }
+}

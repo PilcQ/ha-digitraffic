@@ -1,0 +1,218 @@
+"""Data models and parsing for Digitraffic traffic announcements."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from datetime import datetime
+import math
+import re
+from typing import Any
+
+EARTH_RADIUS_KM = 6371.0088
+
+_ROAD_PREFIX = re.compile(r"^(vt|kt|st|mt|tie|road|valtatie|kantatie)\s*", re.IGNORECASE)
+
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Return the great-circle distance between two points in kilometres."""
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlmb = math.radians(lon2 - lon1)
+    a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlmb / 2) ** 2
+    return 2 * EARTH_RADIUS_KM * math.asin(math.sqrt(a))
+
+
+def _iter_points(geometry: dict[str, Any] | None) -> Iterable[tuple[float, float]]:
+    """Yield (lat, lon) points of a GeoJSON geometry."""
+    if not geometry:
+        return
+    gtype = geometry.get("type")
+    coords = geometry.get("coordinates")
+    if not coords:
+        return
+    if gtype == "Point":
+        yield coords[1], coords[0]
+    elif gtype in ("LineString", "MultiPoint"):
+        for lon, lat, *_ in coords:
+            yield lat, lon
+    elif gtype in ("MultiLineString", "Polygon"):
+        for line in coords:
+            for lon, lat, *_ in line:
+                yield lat, lon
+    elif gtype == "MultiPolygon":
+        for poly in coords:
+            for ring in poly:
+                for lon, lat, *_ in ring:
+                    yield lat, lon
+
+
+def _parse_dt(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def parse_road_filter(text: str | None) -> tuple[frozenset[int], tuple[str, ...]]:
+    """Parse a road filter like 'Vt 3, 50, Kehä III' into numbers and names."""
+    numbers: set[int] = set()
+    names: list[str] = []
+    for raw in (text or "").split(","):
+        token = raw.strip()
+        if not token:
+            continue
+        stripped = _ROAD_PREFIX.sub("", token).strip()
+        if stripped.isdigit():
+            numbers.add(int(stripped))
+        else:
+            names.append(token.casefold())
+    return frozenset(numbers), tuple(names)
+
+
+@dataclass(slots=True)
+class Incident:
+    """A single traffic announcement."""
+
+    situation_id: str
+    version: int
+    announcement_type: str
+    title: str
+    description: str | None
+    comment: str | None
+    features: list[str]
+    roads: list[int]
+    road_names: list[str]
+    municipalities: list[str]
+    start_time: datetime | None
+    end_time: datetime | None
+    release_time: datetime | None
+    version_time: datetime | None
+    points: list[tuple[float, float]] = field(repr=False)
+    latitude: float | None = None
+    longitude: float | None = None
+    distance_km: float | None = None
+
+    @property
+    def is_accident(self) -> bool:
+        """Return True if this is an accident report."""
+        return "accident" in self.announcement_type.lower() or any(
+            "onnettomuus" in f.lower() for f in self.features
+        )
+
+    @property
+    def road(self) -> int | None:
+        """Return the primary road number."""
+        return self.roads[0] if self.roads else None
+
+    def locate(self, home_lat: float, home_lon: float) -> None:
+        """Set the pin to the point of the geometry closest to home."""
+        best: tuple[float, float, float] | None = None
+        for lat, lon in self.points:
+            dist = haversine_km(home_lat, home_lon, lat, lon)
+            if best is None or dist < best[0]:
+                best = (dist, lat, lon)
+        if best is None:
+            self.latitude = self.longitude = self.distance_km = None
+            return
+        self.distance_km = round(best[0], 2)
+        self.latitude = best[1]
+        self.longitude = best[2]
+
+    def matches_roads(self, numbers: frozenset[int], names: tuple[str, ...]) -> bool:
+        """Return True if the incident is on one of the given roads."""
+        if not numbers and not names:
+            return True
+        if numbers.intersection(self.roads):
+            return True
+        haystack = " ".join([self.title, *self.road_names]).casefold()
+        return any(name in haystack for name in names)
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return a JSON-friendly summary used in events and attributes."""
+        return {
+            "situation_id": self.situation_id,
+            "version": self.version,
+            "type": self.announcement_type,
+            "title": self.title,
+            "description": self.description,
+            "comment": self.comment,
+            "features": self.features,
+            "road": self.road,
+            "road_name": self.road_names[0] if self.road_names else None,
+            "municipality": self.municipalities[0] if self.municipalities else None,
+            "start_time": self.start_time.isoformat() if self.start_time else None,
+            "end_time": self.end_time.isoformat() if self.end_time else None,
+            "latitude": self.latitude,
+            "longitude": self.longitude,
+            "distance_km": self.distance_km,
+        }
+
+
+def _pick_announcement(announcements: list[dict[str, Any]], language: str) -> dict[str, Any]:
+    for ann in announcements:
+        if ann.get("language") == language:
+            return ann
+    return announcements[0] if announcements else {}
+
+
+def _feature_text(feature: dict[str, Any]) -> str:
+    name = str(feature.get("name", "")).strip()
+    if (quantity := feature.get("quantity")) is not None:
+        name = f"{name} {quantity}{(' ' + feature['unit']) if feature.get('unit') else ''}"
+    if desc := feature.get("description"):
+        name = f"{name}: {desc}"
+    return name
+
+
+def parse_feature(feature: dict[str, Any], language: str = "fi") -> Incident | None:
+    """Parse one GeoJSON feature into an Incident."""
+    props = feature.get("properties") or {}
+    situation_id = props.get("situationId")
+    if not situation_id:
+        return None
+    ann = _pick_announcement(props.get("announcements") or [], language)
+    time_info = ann.get("timeAndDuration") or {}
+    road_loc = (ann.get("locationDetails") or {}).get("roadAddressLocation") or {}
+
+    roads: list[int] = []
+    road_names: list[str] = []
+    municipalities: list[str] = []
+    for key in ("primaryPoint", "secondaryPoint"):
+        point = road_loc.get(key) or {}
+        road = (point.get("roadAddress") or {}).get("road")
+        if isinstance(road, int) and road not in roads:
+            roads.append(road)
+        if (rname := point.get("roadName")) and rname not in road_names:
+            road_names.append(rname)
+        if (mun := point.get("municipality")) and mun not in municipalities:
+            municipalities.append(mun)
+
+    return Incident(
+        situation_id=situation_id,
+        version=int(props.get("version") or 0),
+        announcement_type=str(props.get("trafficAnnouncementType") or "general"),
+        title=str(ann.get("title") or situation_id).strip(),
+        description=(ann.get("location") or {}).get("description"),
+        comment=(ann.get("comment") or "").strip() or None,
+        features=[_feature_text(f) for f in ann.get("features") or [] if f.get("name")],
+        roads=roads,
+        road_names=road_names,
+        municipalities=municipalities,
+        start_time=_parse_dt(time_info.get("startTime")),
+        end_time=_parse_dt(time_info.get("endTime")),
+        release_time=_parse_dt(props.get("releaseTime")),
+        version_time=_parse_dt(props.get("versionTime")),
+        points=list(_iter_points(feature.get("geometry"))),
+    )
+
+
+def parse_collection(data: dict[str, Any], language: str = "fi") -> list[Incident]:
+    """Parse a GeoJSON FeatureCollection."""
+    incidents: list[Incident] = []
+    for feature in data.get("features") or []:
+        if (incident := parse_feature(feature, language)) is not None:
+            incidents.append(incident)
+    return incidents

@@ -1,0 +1,76 @@
+"""Tests for parsing and filtering."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from custom_components.digitraffic.models import (
+    haversine_km,
+    parse_collection,
+    parse_road_filter,
+)
+
+
+def test_haversine() -> None:
+    """Helsinki to Tampere is about 160 km."""
+    assert 155 < haversine_km(60.1699, 24.9384, 61.4978, 23.7610) < 165
+
+
+@pytest.mark.parametrize(
+    ("text", "numbers", "names"),
+    [
+        ("", frozenset(), ()),
+        ("3, Vt 4, kt 50", frozenset({3, 4, 50}), ()),
+        ("Kehä III, 1", frozenset({1}), ("kehä iii",)),
+        (" , ,", frozenset(), ()),
+    ],
+)
+def test_parse_road_filter(text: str, numbers: frozenset[int], names: tuple[str, ...]) -> None:
+    """Road filter accepts numbers with prefixes and names."""
+    assert parse_road_filter(text) == (numbers, names)
+
+
+def test_parse_collection(announcements: dict[str, Any]) -> None:
+    """Every real feature is parsed."""
+    incidents = parse_collection(announcements)
+    assert len(incidents) == len(announcements["features"])
+    first = next(i for i in incidents if i.situation_id == "GUID50474957")
+    assert first.is_accident
+    assert first.roads == [29]
+    assert first.road_names == ["Kemi -Tornio moottoritie"]
+    assert first.municipalities == ["Tornio"]
+    assert first.points
+    first.locate(65.84, 24.25)
+    assert first.distance_km is not None and first.distance_km < 2
+
+
+def test_matches_roads(announcements: dict[str, Any]) -> None:
+    """Road filters match numbers and names."""
+    incident = next(i for i in parse_collection(announcements) if i.situation_id == "GUID50474957")
+    assert incident.matches_roads(frozenset(), ())
+    assert incident.matches_roads(frozenset({29}), ())
+    assert not incident.matches_roads(frozenset({3}), ())
+    assert incident.matches_roads(frozenset(), ("kemi -tornio",))
+
+
+def test_feature_with_quantity(announcements: dict[str, Any]) -> None:
+    """Feature quantities are included in the text."""
+    incident = next(i for i in parse_collection(announcements) if i.situation_id == "GUID50474674")
+    assert "Ajoneuvon suurin sallittu korkeus 4.1 m" in incident.features
+    assert not incident.is_accident
+
+
+def test_missing_geometry() -> None:
+    """A feature without geometry has no location."""
+    data = {
+        "features": [
+            {"geometry": None, "properties": {"situationId": "X", "announcements": []}},
+            {"properties": {}},
+        ]
+    }
+    incidents = parse_collection(data)
+    assert len(incidents) == 1
+    incidents[0].locate(60.0, 25.0)
+    assert incidents[0].latitude is None
