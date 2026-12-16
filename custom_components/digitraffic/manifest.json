@@ -1,14 +1,22 @@
 {
   "domain": "digitraffic",
   "name": "Digitraffic Traffic Messages",
-  "codeowners": ["@PilcQ"],
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@PilcQ"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/PilcQ/ha-digitraffic",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/PilcQ/ha-digitraffic/issues",
-  "loggers": ["custom_components.digitraffic"],
+  "loggers": [
+    "custom_components.digitraffic"
+  ],
   "requirements": [],
   "version": "0.1.0"
 }

@@ -41,6 +41,16 @@ jobs:
           jq --arg v "$VERSION" '.version = $v' custom_components/digitraffic/manifest.json > manifest.tmp
           mv manifest.tmp custom_components/digitraffic/manifest.json
 
+      - name: Bundle the latest Digitraffic card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo PilcQ/ha-digitraffic-card \
+            --pattern digitraffic-card.js \
+            --output custom_components/digitraffic/frontend/digitraffic-card.js \
+            --clobber
+          grep -o '"[0-9]*\.[0-9]*\.[0-9]*"' custom_components/digitraffic/frontend/digitraffic-card.js | head -1
+
       - name: Build zip
         run: |
           cd custom_components/digitraffic
