@@ -69,13 +69,34 @@ Road numbers may be written with a prefix (`Vt 3`, `kt 50`, `st 130`, `mt 2250`)
 | `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20) |
 | `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `external_id` |
 
-Pins appear and disappear automatically. Show them on a dashboard with the map card:
+Pins appear and disappear automatically.
+
+## Dashboard
+
+The integration has no card of its own: it uses the built-in map and Markdown cards. Add a card in **Edit dashboard → Add card → Manual** and paste:
 
 ```yaml
-type: map
-geo_location_sources:
-  - digitraffic
+type: vertical-stack
+cards:
+  - type: map
+    title: Traffic messages
+    hours_to_show: 0
+    default_zoom: 9
+    geo_location_sources:
+      - digitraffic
+    entities:
+      - zone.home
+  - type: markdown
+    content: >-
+      {% set s = 'sensor.home_active_incidents' %}
+      **{{ states(s) }} active incidents** ({{ state_attr(s, 'accidents') }} accidents)
+
+      {% for i in state_attr(s, 'incidents') or [] %}
+      - {{ '🚨' if 'accident' in i.type else '⚠️' }} **{{ i.title }}** · {{ i.distance_km }} km
+      {% endfor %}
 ```
+
+Change `sensor.home_active_incidents` if you named the area something other than Home.
 
 ## Automation examples
 
