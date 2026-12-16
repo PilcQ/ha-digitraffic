@@ -61,6 +61,11 @@ async def test_setup_and_unload(hass: HomeAssistant, mock_client: AsyncMock) -> 
     assert pin.attributes["road"] == 29
     assert pin.attributes["unit_of_measurement"] == "km"
     assert 0 < float(pin.state) < 50
+    assert pin.attributes["category"] == "accident"
+
+    # Pins share the area's device with the sensor so cards can group them.
+    registry = er.async_get(hass)
+    assert registry.async_get(pin.entity_id).device_id == registry.async_get(SENSOR).device_id
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()

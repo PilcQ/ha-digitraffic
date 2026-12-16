@@ -8,12 +8,13 @@ from homeassistant.components.geo_location import GeolocationEvent
 from homeassistant.const import UnitOfLength
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import ATTRIBUTION, SOURCE
+from .const import ATTRIBUTION, DOMAIN, SOURCE
 from .coordinator import DigitrafficConfigEntry, DigitrafficCoordinator
-from .models import Incident
+from .models import CATEGORY_ACCIDENT, CATEGORY_CLOSURE, Incident
 
 PARALLEL_UPDATES = 0
 
@@ -67,15 +68,19 @@ class DigitrafficIncidentEvent(CoordinatorEntity[DigitrafficCoordinator], Geoloc
         super().__init__(coordinator)
         self.situation_id = situation_id
         self._attr_unique_id = _unique_id(coordinator.config_entry.entry_id, situation_id)
+        # Same device as the area's sensor, so dashboard cards can group pins by area.
+        entry_id = coordinator.config_entry.entry_id
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry_id)})
         self._incident: Incident = coordinator.data[situation_id]
         self._apply()
 
     @property
     def icon(self) -> str:
         """Return an icon matching the incident type."""
-        if self._incident.is_accident:
+        category = self._incident.category
+        if category == CATEGORY_ACCIDENT:
             return "mdi:car-emergency"
-        if any("suljettu" in f.lower() for f in self._incident.features):
+        if category == CATEGORY_CLOSURE:
             return "mdi:road-variant"
         return "mdi:alert"
 

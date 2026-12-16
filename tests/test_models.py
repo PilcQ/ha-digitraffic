@@ -74,3 +74,47 @@ def test_missing_geometry() -> None:
     assert len(incidents) == 1
     incidents[0].locate(60.0, 25.0)
     assert incidents[0].latitude is None
+
+
+def test_detour_and_category(announcements: dict[str, Any]) -> None:
+    """Detour text comes from a feature description or the comment."""
+    incidents = parse_collection(announcements)
+    detours = {i.detour for i in incidents if i.detour}
+    assert "Kiertotie teiden VT 9 ja MT 2254 kautta" in detours
+    assert "Kiertotie Vanhatie kautta." in detours
+    assert not any("kiertoliittymä" in d.lower() for d in detours)
+    accident = next(i for i in incidents if i.situation_id == "GUID50474957")
+    assert accident.category == "accident"
+    assert accident.as_dict()["category"] == "accident"
+    assert {i.category for i in incidents} <= {"accident", "closure", "other"}
+
+
+def test_estimated_duration() -> None:
+    """Estimated duration is parsed from informal text and ISO durations."""
+    data = {
+        "features": [
+            {
+                "properties": {
+                    "situationId": "X",
+                    "announcements": [
+                        {
+                            "title": "Tie suljettu",
+                            "timeAndDuration": {
+                                "estimatedDuration": {
+                                    "informal": "1 - 3 tuntia",
+                                    "minimum": "PT1H",
+                                    "maximum": "PT2H30M",
+                                }
+                            },
+                        }
+                    ],
+                }
+            }
+        ]
+    }
+    incident = parse_collection(data)[0]
+    assert incident.estimated_duration == "1 - 3 tuntia"
+    assert incident.estimated_duration_min == 60
+    assert incident.estimated_duration_max == 150
+    assert incident.category == "closure"
+    assert incident.detour is None

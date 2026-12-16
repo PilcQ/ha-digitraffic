@@ -66,6 +66,7 @@ class DigitrafficIncidentCountSensor(CoordinatorEntity[DigitrafficCoordinator], 
                 {
                     "title": i.title,
                     "type": i.announcement_type,
+                    "category": i.category,
                     "road": i.road,
                     "distance_km": i.distance_km,
                     "situation_id": i.situation_id,
