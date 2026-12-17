@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 from datetime import timedelta
+import json
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock
 
@@ -15,6 +17,7 @@ from pytest_homeassistant_custom_component.common import (
 
 from custom_components.digitraffic.api import DigitrafficConnectionError
 from custom_components.digitraffic.const import (
+    DOMAIN,
     EVENT_INCIDENT_CLEARED,
     EVENT_INCIDENT_NEW,
     EVENT_INCIDENT_UPDATED,
@@ -165,3 +168,20 @@ async def test_diagnostics(hass: HomeAssistant, mock_client: AsyncMock) -> None:
     assert diag["entry"]["options"]["latitude"] == "**REDACTED**"
     assert diag["matching"] == 1
     assert diag["total_in_finland"] == 13
+    text = json.dumps(diag)
+    assert "distance" not in text
+    assert str(HOME_LAT) not in text
+
+
+def test_translations_have_the_same_keys() -> None:
+    """Every language has every text."""
+
+    def keys(value, prefix=""):
+        if not isinstance(value, dict):
+            return {prefix}
+        return {k for name, item in value.items() for k in keys(item, f"{prefix}.{name}")}
+
+    folder = Path(__file__).parent.parent / "custom_components" / DOMAIN / "translations"
+    texts = {p.stem: keys(json.loads(p.read_text(encoding="utf-8"))) for p in folder.glob("*.json")}
+    assert len(texts) >= 2
+    assert all(found == texts["en"] for found in texts.values())

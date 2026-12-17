@@ -146,10 +146,27 @@ Data comes from [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/), l
 
 This is an unofficial integration and is not affiliated with Fintraffic.
 
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| No pins and the sensor is 0 | There may be nothing near you. Set the radius to `0` for a moment to see the whole of Finland. |
+| An incident is missing | Check the **Roads** and **Accidents only** filters under **Configure**. Clear **Roads** to see every road. |
+| "Failed to connect to Digitraffic" | Check your internet connection and the [Digitraffic service status](https://status.digitraffic.fi/), then try again. |
+| The card is missing or old | Restart Home Assistant and reload the page. In the mobile app, reset the frontend cache in the app's debugging settings. |
+| The card shows the wrong area | Choose the area's sensor in the card's `entity` option. |
+
+## Removal
+
+1. Remove the Digitraffic cards from your dashboards, and automations that use the `digitraffic_incident_*` events.
+2. Go to **Settings → Devices & services → Digitraffic Traffic Messages** and choose **Delete** from the menu (⋮) of each area.
+3. Remove the integration in the Marketplace, or delete `config/custom_components/digitraffic` if you installed it manually.
+4. Restart Home Assistant.
+
 ## Support
 
 - 🐛 Found a bug or have an idea? [Open an issue](https://github.com/PilcQ/ha-digitraffic/issues).
-- 💬 Include the diagnostics file (**Settings → Devices & services → Digitraffic → ⋮ → Download diagnostics**) with bug reports.
+- 💬 Include the diagnostics file (**Settings → Devices & services → Digitraffic → ⋮ → Download diagnostics**) with bug reports. It does not contain your location.
 - ⭐ If you find this useful, star the repository.
 
 If this integration helps you, you can support its development:

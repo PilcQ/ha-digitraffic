@@ -16,7 +16,11 @@ TO_REDACT = {CONF_LATITUDE, CONF_LONGITUDE}
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: DigitrafficConfigEntry
 ) -> dict[str, Any]:
-    """Return diagnostics for a config entry."""
+    """Return diagnostics for a config entry.
+
+    Distances are left out: together with the public incident positions they
+    would reveal the monitored location.
+    """
     coordinator = entry.runtime_data
     return {
         "entry": {
@@ -33,7 +37,6 @@ async def async_get_config_entry_diagnostics(
                 "version": i.version,
                 "type": i.announcement_type,
                 "roads": i.roads,
-                "distance_km": i.distance_km,
             }
             for i in (coordinator.data or {}).values()
         ],
