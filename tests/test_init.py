@@ -24,7 +24,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from .conftest import make_entry
+from .conftest import HOME_LAT, HOME_LON, make_entry
 
 SENSOR = "sensor.home_active_incidents"
 TORNIO = "GUID50474957"
@@ -51,6 +51,9 @@ async def test_setup_and_unload(hass: HomeAssistant, mock_client: AsyncMock) -> 
     assert state is not None
     assert state.state == "1"
     assert state.attributes["accidents"] == 1
+    assert state.attributes["center_latitude"] == HOME_LAT
+    assert state.attributes["center_longitude"] == HOME_LON
+    assert state.attributes["radius_km"] == 50
     assert state.attributes["incidents"][0]["situation_id"] == TORNIO
 
     pins = _geo_states(hass)

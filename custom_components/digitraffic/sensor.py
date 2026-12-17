@@ -59,7 +59,12 @@ class DigitrafficIncidentCountSensor(CoordinatorEntity[DigitrafficCoordinator], 
             self.coordinator.data.values(),
             key=lambda i: i.distance_km if i.distance_km is not None else float("inf"),
         )
+        settings = self.coordinator.settings
         return {
+            # The area's centre and radius, so dashboard cards can show the right place.
+            "center_latitude": settings.latitude,
+            "center_longitude": settings.longitude,
+            "radius_km": settings.radius_km,
             "accidents": sum(1 for i in incidents if i.is_accident),
             "total_in_finland": self.coordinator.total_count,
             "incidents": [

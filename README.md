@@ -67,14 +67,14 @@ Road numbers may be written with a prefix (`Vt 3`, `kt 50`, `st 130`, `mt 2250`)
 
 | Entity | Description |
 | --- | --- |
-| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20, each with `title`, `type`, `category`, `kind`, `road`, `distance_km`, `situation_id`) |
+| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `center_latitude`, `center_longitude`, `radius_km` (the area), `accidents`, `total_in_finland`, `incidents` (nearest 20, each with `title`, `type`, `category`, `kind`, `road`, `distance_km`, `situation_id`) |
 | `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `category` (`accident`, `closure` or `other`), `kind` (see [Icons](#icons)), `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max` (minutes), `detour`, `external_id`. Pins belong to the same device as the area's sensor |
 
 Pins appear and disappear automatically.
 
 ## Dashboard card
 
-The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. Each card shows its own area: a card for the cottage centres on the cottage, not on your home. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
 
 Go to **Edit dashboard → Add card** and search for **Digitraffic**, or choose **Manual** and paste:
 
