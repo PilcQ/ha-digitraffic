@@ -14,7 +14,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import ATTRIBUTION, DOMAIN, SOURCE
 from .coordinator import DigitrafficConfigEntry, DigitrafficCoordinator
-from .models import CATEGORY_ACCIDENT, CATEGORY_CLOSURE, Incident
+from .models import Incident
 
 PARALLEL_UPDATES = 0
 
@@ -76,13 +76,8 @@ class DigitrafficIncidentEvent(CoordinatorEntity[DigitrafficCoordinator], Geoloc
 
     @property
     def icon(self) -> str:
-        """Return an icon matching the incident type."""
-        category = self._incident.category
-        if category == CATEGORY_ACCIDENT:
-            return "mdi:car-emergency"
-        if category == CATEGORY_CLOSURE:
-            return "mdi:road-variant"
-        return "mdi:alert"
+        """Return an icon for what is happening, also shown on the map."""
+        return self._incident.icon
 
     def _apply(self) -> None:
         incident = self._incident

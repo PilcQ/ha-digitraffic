@@ -67,14 +67,14 @@ Road numbers may be written with a prefix (`Vt 3`, `kt 50`, `st 130`, `mt 2250`)
 
 | Entity | Description |
 | --- | --- |
-| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20, each with `title`, `type`, `category`, `road`, `distance_km`, `situation_id`) |
-| `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `category` (`accident`, `closure` or `other`), `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max` (minutes), `detour`, `external_id`. Pins belong to the same device as the area's sensor |
+| `sensor.<name>_active_incidents` | Number of matching incidents. Attributes: `accidents`, `total_in_finland`, `incidents` (nearest 20, each with `title`, `type`, `category`, `kind`, `road`, `distance_km`, `situation_id`) |
+| `geo_location.*` | One pin per incident. State is the distance in km. Attributes: `type`, `category` (`accident`, `closure` or `other`), `kind` (see [Icons](#icons)), `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max` (minutes), `detour`, `external_id`. Pins belong to the same device as the area's sensor |
 
 Pins appear and disappear automatically.
 
 ## Dashboard card
 
-The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with colours and icons by type. Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
 
 Go to **Edit dashboard → Add card** and search for **Digitraffic**, or choose **Manual** and paste:
 
@@ -92,6 +92,28 @@ types:
 ```
 
 Change `sensor.home_active_incidents` if you named the area something other than Home. Every option can also be set in the card's visual editor. All options are listed in the [card's documentation](https://github.com/PilcQ/ha-digitraffic-card#options).
+
+## Icons
+
+Each incident gets an icon for what is happening. The same icon is used on the map pin, in the card's list and as the `geo_location` entity's icon. The colour comes from the type: red for accidents, orange for closures and yellow for everything else. The first matching kind in this table wins, and the announcement's own details are checked before its title and comment.
+
+| Icon | Kind (`kind`) | Suomeksi | English | Shown when the announcement mentions |
+| :--: | --- | --- | --- | --- |
+| <img src="docs/icons/accident.svg" width="32" height="32" alt="Accident"> | `accident` | Onnettomuus | Accident | an accident report, or the feature *Onnettomuus* |
+| <img src="docs/icons/fire.svg" width="32" height="32" alt="Fire"> | `fire` | Tulipalo | Fire | fire or smoke |
+| <img src="docs/icons/vehicle.svg" width="32" height="32" alt="Stranded vehicle"> | `vehicle` | Ajoneuvo tiellä | Stranded vehicle | a broken-down or stopped vehicle |
+| <img src="docs/icons/animal.svg" width="32" height="32" alt="Animal on the road"> | `animal` | Eläin tiellä | Animal on the road | an animal, elk or reindeer |
+| <img src="docs/icons/obstacle.svg" width="32" height="32" alt="Obstacle"> | `obstacle` | Este tiellä | Obstacle | an obstacle, fallen tree or debris |
+| <img src="docs/icons/weather.svg" width="32" height="32" alt="Weather"> | `weather` | Keli | Weather | slippery road, snow, ice, flood, storm, wind, fog or poor visibility |
+| <img src="docs/icons/closure.svg" width="32" height="32" alt="Road closed"> | `closure` | Tie suljettu | Road closed | the road is closed |
+| <img src="docs/icons/lane_closure.svg" width="32" height="32" alt="Lane closed"> | `lane_closure` | Kaista suljettu | Lane closed | one or more lanes are closed |
+| <img src="docs/icons/roadwork.svg" width="32" height="32" alt="Roadworks"> | `roadwork` | Tietyö | Roadworks | roadworks, maintenance or paving |
+| <img src="docs/icons/ferry.svg" width="32" height="32" alt="Ferry"> | `ferry` | Lautta | Ferry | a ferry is stopped or restricted |
+| <img src="docs/icons/traffic_lights.svg" width="32" height="32" alt="Traffic lights"> | `traffic_lights` | Liikennevalot | Traffic lights | traffic lights are out of order |
+| <img src="docs/icons/special_transport.svg" width="32" height="32" alt="Special transport"> | `special_transport` | Erikoiskuljetus | Special transport | an oversize transport |
+| <img src="docs/icons/restriction.svg" width="32" height="32" alt="Restriction"> | `restriction` | Rajoitus | Restriction | height, weight or speed limits |
+| <img src="docs/icons/congestion.svg" width="32" height="32" alt="Congestion"> | `congestion` | Ruuhka | Congestion | queues or congestion |
+| <img src="docs/icons/other.svg" width="32" height="32" alt="Disruption"> | `other` | Häiriö | Disruption | anything else |
 
 ## Automation examples
 
@@ -116,7 +138,7 @@ actions:
         {{ trigger.event.data.features | join(', ') }}
 ```
 
-Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `category`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max`, `detour`, `latitude`, `longitude` and `distance_km`.
+Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `category`, `kind`, `title`, `description`, `comment`, `features`, `road`, `road_name`, `municipality`, `start_time`, `end_time`, `estimated_duration`, `estimated_duration_min`, `estimated_duration_max`, `detour`, `latitude`, `longitude` and `distance_km`.
 
 ## Data and attribution
 

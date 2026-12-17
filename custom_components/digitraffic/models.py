@@ -19,6 +19,80 @@ CATEGORY_ACCIDENT = "accident"
 CATEGORY_CLOSURE = "closure"
 CATEGORY_OTHER = "other"
 
+# Event kinds, most important first: the first matching rule wins.
+KIND_ACCIDENT = "accident"
+KIND_FIRE = "fire"
+KIND_VEHICLE = "vehicle"
+KIND_ANIMAL = "animal"
+KIND_OBSTACLE = "obstacle"
+KIND_WEATHER = "weather"
+KIND_CLOSURE = "closure"
+KIND_LANE_CLOSURE = "lane_closure"
+KIND_ROADWORK = "roadwork"
+KIND_FERRY = "ferry"
+KIND_TRAFFIC_LIGHTS = "traffic_lights"
+KIND_SPECIAL_TRANSPORT = "special_transport"
+KIND_RESTRICTION = "restriction"
+KIND_CONGESTION = "congestion"
+KIND_OTHER = "other"
+
+_KIND_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (KIND_FIRE, re.compile(r"tulipalo|maastopalo|palava|savua|\bfire\b|smoke")),
+    (
+        KIND_VEHICLE,
+        re.compile(
+            r"rikkoutun|tielle jää|jäänyt tielle|pysähtyn|ajoneuvo tiellä|kaatunut ajoneuvo"
+            r"|broken.down|stranded|stalled|vehicle on the road"
+        ),
+    ),
+    (KIND_ANIMAL, re.compile(r"eläin|hirvi|poro|peura|animal|elk|moose|reindeer|deer")),
+    (
+        KIND_OBSTACLE,
+        re.compile(
+            r"\beste\b|esteitä|kaatunut puu|puu tiellä|kiviä|tavaraa tiellä|obstacle|debris"
+        ),
+    ),
+    (
+        KIND_WEATHER,
+        re.compile(
+            r"liukas|keli|lumi|lunta|pyry|jäinen|jäätä|jäätyn|tulva|myrsky|tuuli|näkyvyys|sumu"
+            r"|slippery|snow|\bice\b|icy|flood|storm|wind|visibility|fog"
+        ),
+    ),
+    (KIND_LANE_CLOSURE, re.compile(r"ajokaist\w* suljettu|kaista suljettu|lane\w* closed")),
+    (KIND_CLOSURE, re.compile(r"suljettu|suljetaan|katkaistu|closed")),
+    (
+        KIND_ROADWORK,
+        re.compile(r"työ\b|työt\b|työmaa|kunnossapito|päällyst|roadwork|construction|works?\b"),
+    ),
+    (KIND_FERRY, re.compile(r"lautta|lautan|lossi|ferry")),
+    (KIND_TRAFFIC_LIGHTS, re.compile(r"liikennevalo|traffic light")),
+    (KIND_SPECIAL_TRANSPORT, re.compile(r"erikoiskuljetus|special transport|oversize")),
+    (
+        KIND_RESTRICTION,
+        re.compile(r"suurin sallittu|kantavuus|painorajoitus|nopeusrajoitus|weight limit|height"),
+    ),
+    (KIND_CONGESTION, re.compile(r"ruuhka|jono|congestion|queue")),
+)
+
+KIND_ICONS: dict[str, str] = {
+    KIND_ACCIDENT: "mdi:car-emergency",
+    KIND_FIRE: "mdi:fire",
+    KIND_VEHICLE: "mdi:car-wrench",
+    KIND_ANIMAL: "mdi:paw",
+    KIND_OBSTACLE: "mdi:sign-caution",
+    KIND_WEATHER: "mdi:weather-snowy-rainy",
+    KIND_CLOSURE: "mdi:boom-gate",
+    KIND_LANE_CLOSURE: "mdi:arrow-collapse-horizontal",
+    KIND_ROADWORK: "mdi:traffic-cone",
+    KIND_FERRY: "mdi:ferry",
+    KIND_TRAFFIC_LIGHTS: "mdi:traffic-light",
+    KIND_SPECIAL_TRANSPORT: "mdi:truck-trailer",
+    KIND_RESTRICTION: "mdi:car-off",
+    KIND_CONGESTION: "mdi:car-multiple",
+    KIND_OTHER: "mdi:alert-circle",
+}
+
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Return the great-circle distance between two points in kilometres."""
@@ -159,6 +233,27 @@ class Incident:
         return CATEGORY_OTHER
 
     @property
+    def kind(self) -> str:
+        """Return what is happening, for icons: accident, roadwork, closure and so on.
+
+        The primary features are checked first, then the title and the comment,
+        so a side note such as "traffic may be congested" does not win.
+        """
+        if self.is_accident:
+            return KIND_ACCIDENT
+        for texts in (self.features, [self.title, self.comment or ""]):
+            text = " ".join(texts).lower()
+            for kind, pattern in _KIND_RULES:
+                if pattern.search(text):
+                    return kind
+        return KIND_OTHER
+
+    @property
+    def icon(self) -> str:
+        """Return the Material Design icon of the event kind."""
+        return KIND_ICONS[self.kind]
+
+    @property
     def road(self) -> int | None:
         """Return the primary road number."""
         return self.roads[0] if self.roads else None
@@ -193,6 +288,7 @@ class Incident:
             "version": self.version,
             "type": self.announcement_type,
             "category": self.category,
+            "kind": self.kind,
             "title": self.title,
             "description": self.description,
             "comment": self.comment,
