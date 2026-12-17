@@ -118,3 +118,61 @@ def test_estimated_duration() -> None:
     assert incident.estimated_duration_max == 150
     assert incident.category == "closure"
     assert incident.detour is None
+
+
+def _incident(features: list[str], title: str = "Tie 3, Hyvinkää. Liikennetiedote.", **kw: Any):
+    data = {
+        "features": [
+            {
+                "properties": {
+                    "situationId": "X",
+                    "trafficAnnouncementType": kw.get("type", "general"),
+                    "announcements": [
+                        {
+                            "title": title,
+                            "comment": kw.get("comment"),
+                            "features": [{"name": f} for f in features],
+                        }
+                    ],
+                }
+            }
+        ]
+    }
+    return parse_collection(data)[0]
+
+
+@pytest.mark.parametrize(
+    ("features", "kind", "icon"),
+    [
+        (["Onnettomuus", "Tie on suljettu liikenteeltä"], "accident", "mdi:car-emergency"),
+        (["Tulipalo", "Savua tiellä"], "fire", "mdi:fire"),
+        (["Rikkoutunut ajoneuvo"], "vehicle", "mdi:car-wrench"),
+        (["Eläin tiellä"], "animal", "mdi:paw"),
+        (["Kaatunut puu tiellä"], "obstacle", "mdi:sign-caution"),
+        (["Liukas keli"], "weather", "mdi:weather-snowy-rainy"),
+        (["Tie on suljettu liikenteeltä"], "closure", "mdi:boom-gate"),
+        (["Ajokaistoja suljettu liikenteeltä"], "lane_closure", "mdi:arrow-collapse-horizontal"),
+        (["Tietyö"], "roadwork", "mdi:traffic-cone"),
+        (["Lauttaliikenne on keskeytetty"], "ferry", "mdi:ferry"),
+        (["Lautan kantavuus on muuttunut"], "ferry", "mdi:ferry"),
+        (["Liikennevalot epäkunnossa"], "traffic_lights", "mdi:traffic-light"),
+        (["Erikoiskuljetus"], "special_transport", "mdi:truck-trailer"),
+        (["Ajoneuvon suurin sallittu korkeus 4.1 m"], "restriction", "mdi:car-off"),
+        (["Liikenne ruuhkautuu"], "congestion", "mdi:car-multiple"),
+        ([], "other", "mdi:alert-circle"),
+    ],
+)
+def test_kind(features: list[str], kind: str, icon: str) -> None:
+    """The event kind and its icon come from the features."""
+    incident = _incident(features)
+    assert incident.kind == kind
+    assert incident.icon == icon
+    assert incident.as_dict()["kind"] == kind
+
+
+def test_kind_features_before_comment() -> None:
+    """A primary feature wins over a side note in the comment."""
+    incident = _incident(["Tietyö"], comment="Liikenne saattaa ruuhkautua. Tie suljetaan yöllä.")
+    assert incident.kind == "roadwork"
+    assert _incident([], comment="Alikulku on suljettu liikenteeltä.").kind == "closure"
+    assert _incident([], type="accident report").kind == "accident"
