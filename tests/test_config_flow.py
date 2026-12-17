@@ -89,3 +89,16 @@ async def test_options_flow(hass: HomeAssistant, mock_client: AsyncMock) -> None
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options[CONF_RADIUS] == 0.0
     assert entry.options[CONF_SCAN_INTERVAL] == 10
+
+
+async def test_roads_can_be_cleared(hass: HomeAssistant, mock_client: AsyncMock) -> None:
+    """An emptied road filter stays empty; the frontend leaves the field out."""
+    entry = make_entry(**{CONF_ROADS: "Vt 4"})
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    new_input = {k: v for k, v in USER_INPUT.items() if k not in (CONF_NAME, CONF_ROADS)}
+    await hass.config_entries.options.async_configure(result["flow_id"], new_input)
+    await hass.async_block_till_done()
+    assert entry.options[CONF_ROADS] == ""

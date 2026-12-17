@@ -53,7 +53,10 @@ def _settings_schema(hass: HomeAssistant, defaults: dict[str, Any]) -> dict[vol.
                 min=0, max=1000, step=1, unit_of_measurement="km", mode=NumberSelectorMode.BOX
             )
         ),
-        vol.Optional(CONF_ROADS, default=defaults.get(CONF_ROADS, "")): TextSelector(),
+        # A suggested value, not a default: a default would come back when the field is cleared.
+        vol.Optional(
+            CONF_ROADS, description={"suggested_value": defaults.get(CONF_ROADS, "")}
+        ): TextSelector(),
         vol.Required(
             CONF_ACCIDENTS_ONLY, default=defaults.get(CONF_ACCIDENTS_ONLY, False)
         ): BooleanSelector(),
