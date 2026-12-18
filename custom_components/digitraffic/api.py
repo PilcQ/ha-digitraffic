@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
 from typing import Any
 
 import aiohttp
@@ -41,7 +43,7 @@ class DigitrafficClient:
             ) as resp:
                 if resp.status != 200:
                     raise DigitrafficConnectionError(f"Digitraffic answered HTTP {resp.status}")
-                data = await resp.json(content_type=None)
+                data = await asyncio.to_thread(json.loads, await resp.read())
         except (TimeoutError, aiohttp.ClientError) as err:
             raise DigitrafficConnectionError(str(err) or type(err).__name__) from err
         if not isinstance(data, dict) or "features" not in data:

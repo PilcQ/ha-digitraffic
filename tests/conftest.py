@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Generator
+import functools
+import importlib
 import json
 from pathlib import Path
 from typing import Any
@@ -69,3 +72,32 @@ def make_entry(**options: Any) -> MockConfigEntry:
     }
     opts.update(options)
     return MockConfigEntry(domain=DOMAIN, title="Home", data={CONF_NAME: "Home"}, options=opts)
+
+
+# Slow parsing that must run in an executor thread, never in Home Assistant's event loop.
+# Add every new parser here as "module used from.function".
+PARSERS = [
+    "custom_components.digitraffic.coordinator.parse_collection",
+]
+
+
+def _only_outside_event_loop(func, name):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return func(*args, **kwargs)
+        raise AssertionError(f"{name} ran in the event loop; use an executor job")
+
+    return wrapper
+
+
+@pytest.fixture(autouse=True)
+def no_parsing_in_event_loop(monkeypatch):
+    """Fail every test in which a parser blocks the event loop."""
+    for name in PARSERS:
+        module, _, attribute = name.rpartition(".")
+        owner = importlib.import_module(module)
+        guarded = _only_outside_event_loop(getattr(owner, attribute), name)
+        monkeypatch.setattr(owner, attribute, guarded)
