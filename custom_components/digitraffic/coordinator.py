@@ -67,6 +67,19 @@ class FilterSettings:
         return True
 
 
+def select_incidents(
+    raw: dict[str, Any], language: str, settings: FilterSettings
+) -> tuple[int, dict[str, Incident]]:
+    """Parse the feed: the number of incidents in it and the ones that pass the filters."""
+    incidents = parse_collection(raw, language)
+    result: dict[str, Incident] = {}
+    for incident in incidents:
+        incident.locate(settings.latitude, settings.longitude)
+        if settings.accepts(incident):
+            result[incident.situation_id] = incident
+    return len(incidents), result
+
+
 class DigitrafficCoordinator(DataUpdateCoordinator[dict[str, Incident]]):
     """Fetch announcements, filter them and fire change events."""
 
@@ -106,13 +119,10 @@ class DigitrafficCoordinator(DataUpdateCoordinator[dict[str, Incident]]):
             ) from err
 
         language = "fi" if self.hass.config.language == "fi" else "en"
-        incidents = parse_collection(raw, language)
-        self.total_count = len(incidents)
-        result: dict[str, Incident] = {}
-        for incident in incidents:
-            incident.locate(self.settings.latitude, self.settings.longitude)
-            if self.settings.accepts(incident):
-                result[incident.situation_id] = incident
+        # The feed covers all of Finland with full geometries: too slow for the event loop.
+        self.total_count, result = await self.hass.async_add_executor_job(
+            select_incidents, raw, language, self.settings
+        )
 
         self._fire_events(self.data or {}, result)
         self._first_refresh_done = True

@@ -129,7 +129,7 @@ async def test_events_and_removal(
     mock_client.async_get_traffic_announcements.return_value = announcements
     freezer.tick(timedelta(minutes=5))
     async_fire_time_changed(hass)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     assert len(new_events) == 12
     assert len(_geo_states(hass)) == 13
 
@@ -139,7 +139,7 @@ async def test_events_and_removal(
     mock_client.async_get_traffic_announcements.return_value = updated
     freezer.tick(timedelta(minutes=5))
     async_fire_time_changed(hass)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     assert len(upd_events) == 1
     assert upd_events[0].data["situation_id"] == TORNIO
     assert len(clr_events) == 12
