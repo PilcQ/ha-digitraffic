@@ -1,0 +1,103 @@
+blueprint:
+  name: Digitraffic – uusi häiriö lähellä / new incident nearby
+  description: >-
+    Lähettää puhelimeen ilmoituksen, kun seuratulle alueelle tulee uusi liikennetiedote,
+    esimerkiksi onnettomuus. Valitse itse, mistä tapahtumista haluat tiedon.
+
+
+    Sends a phone notification when a new traffic announcement, for example an accident,
+    appears in a followed area. Choose which kinds you want to hear about.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-digitraffic/blob/main/blueprints/automation/digitraffic/new_incident.yaml
+  homeassistant:
+    min_version: "2024.12.0"
+  input:
+    notify_device:
+      name: Puhelin / Phone
+      description: Laite, jossa on Home Assistant -sovellus. / The device with the Home Assistant app.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    locations:
+      name: Alueet / Areas
+      description: Tyhjä = kaikki alueet. / Empty = all areas.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: digitraffic
+    kinds:
+      name: Tapahtumat / Kinds
+      description: Tyhjä = kaikki. / Empty = all.
+      default:
+        - accident
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Onnettomuus / Accident
+              value: accident
+            - label: Tulipalo / Fire
+              value: fire
+            - label: Ajoneuvo tiellä / Stranded vehicle
+              value: vehicle
+            - label: Eläin tiellä / Animal on the road
+              value: animal
+            - label: Este tiellä / Obstacle
+              value: obstacle
+            - label: Keli / Weather
+              value: weather
+            - label: Tie suljettu / Road closed
+              value: closure
+            - label: Kaista suljettu / Lane closed
+              value: lane_closure
+            - label: Tietyö / Roadworks
+              value: roadwork
+            - label: Lautta / Ferry
+              value: ferry
+            - label: Liikennevalot / Traffic lights
+              value: traffic_lights
+            - label: Erikoiskuljetus / Special transport
+              value: special_transport
+            - label: Rajoitus / Restriction
+              value: restriction
+            - label: Ruuhka / Congestion
+              value: congestion
+            - label: Häiriö / Disruption
+              value: other
+
+mode: queued
+max: 20
+max_exceeded: silent
+
+triggers:
+  - trigger: event
+    event_type: digitraffic_incident_new
+
+variables:
+  locations: !input locations
+  kinds: !input kinds
+  # Laitteen tunniste on integraatiomerkinnän tunnus, sama kuin tapahtumassa.
+  entry_ids: >-
+    {{ locations | map('device_attr', 'identifiers') | select | map('list') | map('first') | map('last') | list }}
+
+conditions:
+  - condition: template
+    value_template: "{{ not locations or trigger.event.data.entry_id in entry_ids }}"
+  - condition: template
+    value_template: "{{ not kinds or trigger.event.data.kind in kinds }}"
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: "{{ '🚨' if trigger.event.data.kind == 'accident' else '⚠️' }} {{ trigger.event.data.title }}"
+    message: >-
+      {% set distance = trigger.event.data.distance_km %}
+      {{ ([trigger.event.data.name ~ (': ' ~ distance | round(1) ~ ' km' if distance is number else '')]
+          + (trigger.event.data.features or [])) | join(' · ') }}
+    data:
+      tag: "digitraffic-{{ trigger.event.data.situation_id }}"
