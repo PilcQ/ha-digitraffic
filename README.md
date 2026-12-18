@@ -16,6 +16,13 @@ Real-time road traffic announcements from Finland (accidents, road and lane clos
 
 No API key or account is needed.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img src="docs/screenshot.png" alt="Digitraffic card: a map with incident icons and a list of nearby accidents, closures and roadworks" width="800">
+</picture>
+
+_Illustrative example with made-up incidents near Riihimäki. In Home Assistant the map is the built-in map._
+
 > 🇫🇮 **Suomeksi:** Fintrafficin liikennetiedotteet (onnettomuudet, kaistasulut ja muut häiriöt) Home Assistantin karttaan. Suodata säteen (esim. 20 km kotoa) tai tienumeron (esim. Vt 3, Kehä III) mukaan. Asetukset ja käyttöliittymä ovat suomeksi ja englanniksi.
 
 ## Features
