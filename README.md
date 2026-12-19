@@ -21,7 +21,7 @@ No API key or account is needed.
   <img src="docs/screenshot.png" alt="Digitraffic card: a map with incident icons and a list of nearby accidents, closures and roadworks" width="800">
 </picture>
 
-_Illustrative example with made-up incidents near Riihimäki. In Home Assistant the map is the built-in map._
+_Illustrative example with made-up incidents near Riihimäki. In Home Assistant the card's map shows OpenStreetMap. Map data © OpenStreetMap contributors._
 
 > 🇫🇮 **Suomeksi:** Fintrafficin liikennetiedotteet (onnettomuudet, kaistasulut ja muut häiriöt) Home Assistantin karttaan. Suodata säteen (esim. 20 km kotoa) tai tienumeron (esim. Vt 3, Kehä III) mukaan. Asetukset ja käyttöliittymä ovat suomeksi ja englanniksi.
 
@@ -81,7 +81,7 @@ Pins appear and disappear automatically.
 
 ## Dashboard card
 
-The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it. Each card shows its own area: a card for the cottage centres on the cottage, not on your home. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it; tap a pin to open its row. The map is [OpenStreetMap](https://www.openstreetmap.org/), with a dark style for dark themes, the area's radius as a dashed circle, and zoom buttons (Ctrl/⌘ + mouse wheel also zooms). An own tile server can be set with `tile_url`. Each card shows its own area: a card for the cottage centres on the cottage, not on your home. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
 
 Go to **Edit dashboard → Add card** and search for **Digitraffic**, or choose **Manual** and paste:
 
@@ -159,7 +159,14 @@ Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `cate
 
 ## Data and attribution
 
-Data comes from [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The integration polls the REST endpoint `/api/traffic-message/v2/traffic-announcements` and identifies itself with the `Digitraffic-User` header, as Digitraffic asks. Announcements are published in Finnish.
+| Source | What | Licence |
+| ------ | ---- | ------- |
+| [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/) | Traffic announcements | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Map tiles in the dashboard card | © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/) |
+
+The browser loads the card's map tiles straight from `tile.openstreetmap.org`, so it needs internet access; the list and the entities work without it.
+
+Data comes from Fintraffic / digitraffic.fi. The integration polls the REST endpoint `/api/traffic-message/v2/traffic-announcements` and identifies itself with the `Digitraffic-User` header, as Digitraffic asks. Announcements are published in Finnish.
 
 This is an unofficial integration and is not affiliated with Fintraffic.
 
@@ -172,6 +179,7 @@ This is an unofficial integration and is not affiliated with Fintraffic.
 | "Failed to connect to Digitraffic" | Check your internet connection and the [Digitraffic service status](https://status.digitraffic.fi/), then try again. |
 | The card is missing or old | Restart Home Assistant and reload the page. In the mobile app, reset the frontend cache in the app's debugging settings. |
 | The card shows the wrong area | Choose the area's sensor in the card's `entity` option. |
+| The card's map stays grey | The browser cannot reach `tile.openstreetmap.org` (no internet, ad blocker or firewall), or it runs an old copy of the card: reload with Ctrl+Shift+R. |
 
 ## Removal
 
