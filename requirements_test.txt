@@ -1,1 +1,4 @@
 pytest-homeassistant-custom-component==0.13.375
+# Only an indirect dependency, but 10.0.0 removed a function that the test plugin
+# above patches. Remove the limit when the plugin supports habluetooth 10.
+habluetooth<10

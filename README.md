@@ -81,7 +81,9 @@ Pins appear and disappear automatically.
 
 ## Dashboard card
 
-The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it; tap a pin to open its row. The map is [OpenStreetMap](https://www.openstreetmap.org/), with a dark style for dark themes, the area's radius as a dashed circle, and zoom buttons (Ctrl/⌘ + mouse wheel also zooms). An own tile server can be set with `tile_url`. Each card shows its own area: a card for the cottage centres on the cottage, not on your home. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+The integration includes its own **Digitraffic card**: a map and a list of incidents, nearest first, with an icon for what is happening (see [Icons](#icons)). Tap a row to see the details, the detour and the estimated duration, and to centre the map on it; tap a pin to open its row. The map is [OpenStreetMap](https://www.openstreetmap.org/), with a dark style for dark themes, the area's radius as a dashed circle, and zoom buttons. An own tile server can be set with `tile_url`. Each card shows its own area: a card for the cottage centres on the cottage, not on your home. There is nothing extra to install. The card loads automatically and is updated together with the integration (reload the browser once after an update).
+
+On a phone, **two fingers** move and zoom the map while one finger still scrolls the dashboard. The **full screen** button opens the map over the whole screen, where one finger moves it and a tap on a pin shows its details on the map; close it with ✕. With a mouse, drag to move and use **+ / −**, double-click or Ctrl/⌘ + mouse wheel to zoom.
 
 Go to **Edit dashboard → Add card** and search for **Digitraffic**, or choose **Manual** and paste:
 
