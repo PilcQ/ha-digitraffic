@@ -25,6 +25,8 @@ _Illustrative example with made-up incidents near Riihimäki. In Home Assistant 
 
 > 🇫🇮 **Suomeksi:** Fintrafficin liikennetiedotteet (onnettomuudet, kaistasulut ja muut häiriöt) Home Assistantin karttaan. Suodata säteen (esim. 20 km kotoa) tai tienumeron (esim. Vt 3, Kehä III) mukaan. Asetukset ja käyttöliittymä ovat suomeksi ja englanniksi.
 
+> 🌐 **Suomeksi, kuvien kanssa:** [mitä integraatio tekee ja miten saat sen käyttöön](https://www.kulppalabs.fi/home-assistant/digitraffic/) · *Introduction in Finnish at Kulppa Labs*
+
 ## Features
 
 - 📍 **Map pins** (`geo_location`) for every matching announcement, placed on the point of the affected road closest to your location
@@ -191,6 +193,8 @@ This is an unofficial integration and is not affiliated with Fintraffic.
 4. Restart Home Assistant.
 
 ## Support
+
+More integrations and phone apps for Finland: [Kulppa Labs](https://www.kulppalabs.fi/home-assistant/).
 
 - 🐛 Found a bug or have an idea? [Open an issue](https://github.com/PilcQ/ha-digitraffic/issues).
 - 💬 Include the diagnostics file (**Settings → Devices & services → Digitraffic → ⋮ → Download diagnostics**) with bug reports. It does not contain your location.
