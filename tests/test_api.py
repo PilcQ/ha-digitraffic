@@ -47,3 +47,14 @@ async def test_get_errors(
     aioclient_mock.get(URL, **kwargs)
     with pytest.raises(DigitrafficConnectionError):
         await DigitrafficClient(async_get_clientsession(hass)).async_get_traffic_announcements()
+
+
+async def test_error_text_has_no_address(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """The error shows the error type only, never the address in the aiohttp error."""
+    aioclient_mock.get(URL, exc=aiohttp.ClientError("failed: https://x.test/?lat=65.74"))
+    with pytest.raises(DigitrafficConnectionError) as info:
+        await DigitrafficClient(async_get_clientsession(hass)).async_get_traffic_announcements()
+    assert str(info.value) == "ClientError"
+    assert info.value.__cause__ is None

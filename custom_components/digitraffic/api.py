@@ -44,8 +44,9 @@ class DigitrafficClient:
                 if resp.status != 200:
                     raise DigitrafficConnectionError(f"Digitraffic answered HTTP {resp.status}")
                 data = await asyncio.to_thread(json.loads, await resp.read())
-        except (TimeoutError, aiohttp.ClientError) as err:
-            raise DigitrafficConnectionError(str(err) or type(err).__name__) from err
+        except (TimeoutError, aiohttp.ClientError, ValueError) as err:
+            # The error text of aiohttp can hold the request URL, so only the type is passed on.
+            raise DigitrafficConnectionError(type(err).__name__) from None
         if not isinstance(data, dict) or "features" not in data:
             raise DigitrafficConnectionError("Unexpected response from Digitraffic")
         return data

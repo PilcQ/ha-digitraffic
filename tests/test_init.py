@@ -171,6 +171,9 @@ async def test_diagnostics(hass: HomeAssistant, mock_client: AsyncMock) -> None:
     text = json.dumps(diag)
     assert "distance" not in text
     assert str(HOME_LAT) not in text
+    assert diag["entry"]["data"]["name"] == "**REDACTED**"
+    assert "situation_id" not in text
+    assert 'roads": [' not in text
 
 
 def test_translations_have_the_same_keys() -> None:
