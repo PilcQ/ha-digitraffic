@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/PilcQ/ha-digitraffic/actions/workflows/validate.yml/badge.svg)](https://github.com/PilcQ/ha-digitraffic/actions/workflows/validate.yml)
 [![Tests](https://github.com/PilcQ/ha-digitraffic/actions/workflows/tests.yml/badge.svg)](https://github.com/PilcQ/ha-digitraffic/actions/workflows/tests.yml)
-[![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-digitraffic&category=integration)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-digitraffic&category=integration)
 [![GitHub release](https://img.shields.io/github/v/release/PilcQ/ha-digitraffic)](https://github.com/PilcQ/ha-digitraffic/releases)
 [![License](https://img.shields.io/github/license/PilcQ/ha-digitraffic)](LICENSE)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
@@ -44,7 +44,7 @@ _Illustrative example with made-up incidents near Riihimäki. In Home Assistant 
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PilcQ&repository=ha-digitraffic&category=integration)
 
-1. Click the button above, or search for **Digitraffic Traffic Messages** in the Home Assistant Marketplace.
+1. Click the button above, or search for **Digitraffic Traffic Messages** in the Home Assistant Marketplace. The integration is in the default list, so no custom repository is needed.
 2. Install it and restart Home Assistant.
 
 ### Manual
