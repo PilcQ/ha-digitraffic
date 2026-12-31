@@ -31,6 +31,7 @@ _Illustrative example with made-up incidents near Riihimäki. In Home Assistant 
 
 - 📍 **Map pins** (`geo_location`) for every matching announcement, placed on the point of the affected road closest to your location
 - 🗂️ **Dashboard card** included: map and incident list, nearest first, with a visual editor
+- 👪 **People on the map** (optional): the card can also show where the people in Home Assistant's People list are
 - 🔢 **Sensor** with the number of active incidents, and the nearest 20 as attributes
 - ⚡ **Events** for automations: `digitraffic_incident_new`, `digitraffic_incident_updated`, `digitraffic_incident_cleared`
 - 🎯 **Filters**: radius around any location, road numbers or names, accidents only
@@ -103,6 +104,21 @@ types:
 ```
 
 Change `sensor.home_active_incidents` if you named the area something other than Home. Every option can also be set in the card's visual editor. All options are listed in the [card's documentation](https://github.com/PilcQ/ha-digitraffic-card#options).
+
+### People on the map
+
+The card can also show the people of Home Assistant's **Settings → People** list, with their pictures. It is off by default. Turn on **Show people on the map** in the card editor, or add this to the YAML:
+
+```yaml
+show_people: true
+people: # optional, leave out to show everyone
+  - person.anna
+  - person.ville
+```
+
+Tap a person for more information. People do not move the view, so someone outside the area is found by zooming out. A person needs a device tracker with a location, for example the Home Assistant Companion app. Everyone who can open the dashboard sees the people on the card.
+
+> 🇫🇮 **Suomeksi:** Laita kortin editorista päälle **Näytä henkilöt kartalla**, niin kartalla näkyvät Home Assistantin Henkilöt-listan ihmiset. Voit myös valita, ketkä näytetään.
 
 ## Icons
 
