@@ -188,3 +188,42 @@ def test_translations_have_the_same_keys() -> None:
     texts = {p.stem: keys(json.loads(p.read_text(encoding="utf-8"))) for p in folder.glob("*.json")}
     assert len(texts) >= 2
     assert all(found == texts["en"] for found in texts.values())
+
+
+async def test_unchanged_feed_keeps_the_data(hass: HomeAssistant, mock_client: AsyncMock) -> None:
+    """An unchanged feed keeps the pins; a new language asks for the whole feed."""
+    mock_client.etag = "v1"
+    entry = await _setup(hass)
+    fetch = mock_client.async_get_traffic_announcements
+    fetch.assert_awaited_with(None)
+    full = fetch.return_value
+    events = async_capture_events(hass, EVENT_INCIDENT_CLEARED)
+
+    fetch.return_value = None
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    fetch.assert_awaited_with("v1")
+    assert entry.runtime_data.last_update_success
+    assert len(_geo_states(hass)) == 1
+    assert not events
+
+    fetch.return_value = full
+    hass.config.language = "fi"
+    await entry.runtime_data.async_refresh()
+    fetch.assert_awaited_with(None)
+
+
+async def test_pin_returns_with_its_position(hass: HomeAssistant, mock_client: AsyncMock) -> None:
+    """A pin that lost its position comes back when the position does."""
+    entry = await _setup(hass, radius=0.0)
+    full = mock_client.async_get_traffic_announcements.return_value
+    count = len(_geo_states(hass))
+    assert count
+    without = copy.deepcopy(full)
+    for feature in without["features"]:
+        feature["geometry"] = None
+    for feed, expected in ((without, 0), (full, count)):
+        mock_client.async_get_traffic_announcements.return_value = feed
+        await entry.runtime_data.async_refresh()
+        await hass.async_block_till_done()
+        assert len(_geo_states(hass)) == expected

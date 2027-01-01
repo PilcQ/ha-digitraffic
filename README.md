@@ -186,7 +186,7 @@ Event data contains `entry_id`, `name`, `situation_id`, `version`, `type`, `cate
 
 The browser loads the card's map tiles straight from `tile.openstreetmap.org`, so it needs internet access; the list and the entities work without it.
 
-Data comes from Fintraffic / digitraffic.fi. The integration polls the REST endpoint `/api/traffic-message/v2/traffic-announcements` and identifies itself with the `Digitraffic-User` header, as Digitraffic asks. Announcements are published in Finnish.
+Data comes from Fintraffic / digitraffic.fi. The integration polls the REST endpoint `/api/traffic-message/v2/traffic-announcements` and identifies itself with the `Digitraffic-User` header, as Digitraffic asks. If nothing has changed since the last update, the feed is not downloaded again. Announcements are published in Finnish.
 
 This is an unofficial integration and is not affiliated with Fintraffic.
 

@@ -47,7 +47,11 @@ async def async_setup_entry(
             for sid in coordinator.data
             if sid not in known and coordinator.data[sid].latitude is not None
         ]
-        known.difference_update(known - coordinator.data.keys())
+        # A pin is removed when its incident ends or loses its position. Forget both,
+        # so the pin comes back if the position does.
+        known.intersection_update(
+            sid for sid, incident in coordinator.data.items() if incident.latitude is not None
+        )
         known.update(entity.situation_id for entity in new)
         if new:
             async_add_entities(new)

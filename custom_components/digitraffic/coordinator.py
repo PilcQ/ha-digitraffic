@@ -106,11 +106,15 @@ class DigitrafficCoordinator(DataUpdateCoordinator[dict[str, Incident]]):
         self.settings = FilterSettings.from_entry(hass, entry)
         self.total_count = 0
         self._first_refresh_done = False
+        # Feed version and language of the current data.
+        self._parsed: tuple[str | None, str] | None = None
 
     async def _async_update_data(self) -> dict[str, Incident]:
         """Fetch and filter the data."""
+        language = "fi" if self.hass.config.language == "fi" else "en"
+        known_etag = self._parsed[0] if self._parsed and self._parsed[1] == language else None
         try:
-            raw = await self.client.async_get_traffic_announcements()
+            raw = await self.client.async_get_traffic_announcements(known_etag)
         except DigitrafficError as err:
             raise UpdateFailed(
                 translation_domain=DOMAIN,
@@ -118,7 +122,9 @@ class DigitrafficCoordinator(DataUpdateCoordinator[dict[str, Incident]]):
                 translation_placeholders={"error": str(err)},
             ) from err
 
-        language = "fi" if self.hass.config.language == "fi" else "en"
+        if raw is None:
+            return self.data
+
         # The feed covers all of Finland with full geometries: too slow for the event loop.
         self.total_count, result = await self.hass.async_add_executor_job(
             select_incidents, raw, language, self.settings
@@ -126,6 +132,7 @@ class DigitrafficCoordinator(DataUpdateCoordinator[dict[str, Incident]]):
 
         self._fire_events(self.data or {}, result)
         self._first_refresh_done = True
+        self._parsed = (self.client.etag, language)
         return result
 
     def _fire_events(self, old: dict[str, Incident], new: dict[str, Incident]) -> None:
