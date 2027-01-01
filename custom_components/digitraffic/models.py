@@ -5,9 +5,12 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
+import logging
 import math
 import re
 from typing import Any
+
+_LOGGER = logging.getLogger(__name__)
 
 EARTH_RADIUS_KM = 6371.0088
 
@@ -112,19 +115,19 @@ def _iter_points(geometry: dict[str, Any] | None) -> Iterable[tuple[float, float
     if not coords:
         return
     if gtype == "Point":
-        yield coords[1], coords[0]
+        yield float(coords[1]), float(coords[0])
     elif gtype in ("LineString", "MultiPoint"):
         for lon, lat, *_ in coords:
-            yield lat, lon
+            yield float(lat), float(lon)
     elif gtype in ("MultiLineString", "Polygon"):
         for line in coords:
             for lon, lat, *_ in line:
-                yield lat, lon
+                yield float(lat), float(lon)
     elif gtype == "MultiPolygon":
         for poly in coords:
             for ring in poly:
                 for lon, lat, *_ in ring:
-                    yield lat, lon
+                    yield float(lat), float(lon)
 
 
 def _parse_dt(value: str | None) -> datetime | None:
@@ -375,9 +378,17 @@ def parse_feature(feature: dict[str, Any], language: str = "fi") -> Incident | N
 
 
 def parse_collection(data: dict[str, Any], language: str = "fi") -> list[Incident]:
-    """Parse a GeoJSON FeatureCollection."""
+    """Parse a GeoJSON FeatureCollection.
+
+    A malformed announcement is skipped, so it cannot hide the others.
+    """
     incidents: list[Incident] = []
     for feature in data.get("features") or []:
-        if (incident := parse_feature(feature, language)) is not None:
+        try:
+            incident = parse_feature(feature, language)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError) as err:
+            _LOGGER.debug("Skipped a malformed announcement: %s", type(err).__name__)
+            continue
+        if incident is not None:
             incidents.append(incident)
     return incidents

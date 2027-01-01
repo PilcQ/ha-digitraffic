@@ -176,3 +176,23 @@ def test_kind_features_before_comment() -> None:
     assert incident.kind == "roadwork"
     assert _incident([], comment="Alikulku on suljettu liikenteeltä.").kind == "closure"
     assert _incident([], type="accident report").kind == "accident"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "text",
+        {"properties": ["x"]},
+        {"properties": {"situationId": "X", "version": "v1"}},
+        {"properties": {"situationId": "X", "releaseTime": 5}},
+        {
+            "properties": {"situationId": "X"},
+            "geometry": {"type": "Point", "coordinates": [None, None]},
+        },
+    ],
+)
+def test_malformed_announcement_is_skipped(announcements: dict[str, Any], bad: Any) -> None:
+    """One malformed announcement does not hide the others."""
+    count = len(parse_collection(announcements))
+    announcements["features"].insert(0, bad)
+    assert len(parse_collection(announcements)) == count
